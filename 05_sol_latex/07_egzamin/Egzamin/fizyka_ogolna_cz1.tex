@@ -1,0 +1,142 @@
+% =====================================================================
+% PYTANIE 1
+% =====================================================================
+\zagadnienie{1}{Zasady dynamiki Newtona. Pęd. Zasada zachowania pędu.}
+
+\textbf{Pierwsza zasada dynamiki Newtona (zasada bezwładności):} Istnieją takie układy odniesienia (nazywane \textit{układami inercjalnymi}), w których jeżeli na ciało nie działa żadna siła lub działające siły się równoważą ($\vec{F}_{\text{wyp}} = \sum_i \vec{F}_i = 0$), to ciało pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym ($\vec{v} = \text{const}$). Pierwsza zasada postuluje istnienie inercjalnych układów odniesienia i definiuje bezwładność jako naturalną tendencję ciał do zachowania swojego stanu ruchu.
+
+\textbf{Pęd ciała:} Pędem $\vec{p}$ punktu materialnego o masie bezwładnej $m$ poruszającego się z prędkością $\vec{v}$ nazywamy wielkość wektorową zdefiniowaną jako:
+$$ \vec{p} = m\vec{v} $$
+W ujęciu relatywistycznym definicję tę uogólnia się do postaci $\vec{p} = \gamma m_0 \vec{v}$, gdzie $\gamma = (1 - v^2/c^2)^{-1/2}$ jest czynnikiem Lorentza.
+
+\textbf{Druga zasada dynamiki Newtona:} W inercjalnym układzie odniesienia szybkość zmiany pędu ciała w czasie jest równa wypadkowej sile zewnętrznej działającej na to ciało:
+$$ \frac{d\vec{p}}{dt} = \vec{F}_{\text{wyp}} $$
+Dla ciała o stałej masie ($m = \text{const}$) równanie to sprowadza się do klasycznej postaci $\vec{F}_{\text{wyp}} = m \frac{d\vec{v}}{dt} = m\vec{a}$, gdzie $\vec{a}$ jest przyspieszeniem ciała. Z równania tego wynika również pojęcie \textit{popędu siły} $\vec{J} = \int_{t_1}^{t_2} \vec{F}_{\text{wyp}}\,dt = \Delta \vec{p}$.
+
+\textbf{Trzecia zasada dynamiki Newtona (zasada akcji i reakcji):} Jeżeli ciało $A$ działa na ciało $B$ siłą $\vec{F}_{AB}$, to ciało $B$ działa na ciało $A$ siłą $\vec{F}_{BA}$ o tej samej wartości i kierunku, lecz przeciwnym zwrocie:
+$$ \vec{F}_{AB} = -\vec{F}_{BA} $$
+Siły te są przyłożone do różnych ciał, dlatego nigdy się nie równoważą.
+
+\textbf{Zasada zachowania pędu:} Rozważmy układ $N$ punktów materialnych. Całkowity pęd układu wynosi $\vec{P} = \sum_{i=1}^N \vec{p}_i$. Różniczkując po czasie, otrzymujemy:
+$$ \frac{d\vec{P}}{dt} = \sum_{i=1}^N \vec{F}_i^{\text{zew}} + \sum_{i=1}^N \sum_{j \neq i} \vec{F}_{ij}^{\text{wew}} $$
+Na mocy III zasady dynamiki Newtona wszystkie siły wewnętrzne parami się znoszą ($\vec{F}_{ij}^{\text{wew}} + \vec{F}_{ji}^{\text{wew}} = 0$). Jeżeli wypadkowa sił zewnętrznych działających na układ jest równa zeru ($\vec{F}_{\text{wyp}}^{\text{zew}} = 0$, układ izolowany), to:
+$$ \frac{d\vec{P}}{dt} = 0 \implies \vec{P} = \sum_{i=1}^N m_i \vec{v}_i = \text{const} $$
+Zasada zachowania pędu jest fundamentalnym prawem przyrody, wynikającym bezpośrednio z jednorodności przestrzeni (niezmienniczości lagranżjanu względem przesunięć w przestrzeni — twierdzenie Noether).
+
+% =====================================================================
+% PYTANIE 2
+% =====================================================================
+\zagadnienie{2}{Inercjalne i nieinercjalne układy odniesienia. Siły bezwładności.}
+
+\textbf{Inercjalny układ odniesienia} to układ, w którym spełniona jest pierwsza zasada dynamiki Newtona (ciało swobodne porusza się bez przyspieszenia). Każdy układ poruszający się względem układu inercjalnego ruchem jednostajnym prostoliniowym ($\vec{V} = \text{const}$) również jest układem inercjalnym (zasada względności Galileusza).
+
+\textbf{Nieinercjalny układ odniesienia} to układ poruszający się z przyspieszeniem liniowym $\vec{a}_0 \neq 0$ lub obracający się z prędkością kątową $\vec{\omega} \neq 0$ względem układu inercjalnego. W układzie takim II zasada dynamiki Newtona w postaci $\vec{F}_{\text{rzeczywista}} = m\vec{a}'$ przestaje obowiązywać, chyba że wprowadzimy tzw. \textit{siły bezwładności} (pozorne), które nie wynikają z oddziaływań między ciałami, lecz z samego przyspieszenia układu odniesienia.
+
+\textbf{Wyprowadzenie sił bezwładności:} Niech układ $U$ będzie inercjalny, a układ $U'$ niech porusza się względem niego z przyspieszeniem liniowym $\vec{a}_0$ oraz obraca się wokół osi przechodzącej przez początek układu $U'$ z prędkością kątową $\vec{\omega}$. Związek między przyspieszeniem ciała $\vec{a}$ w układzie $U$ a przyspieszeniem $\vec{a}'$ mierzonym w układzie $U'$ wyraża twierdzenie Coriolisa:
+$$ \vec{a} = \vec{a}' + \vec{a}_0 + \vec{\varepsilon} \times \vec{r}' + 2(\vec{\omega} \times \vec{v}') + \vec{\omega} \times (\vec{\omega} \times \vec{r}') $$
+gdzie $\vec{\varepsilon} = \frac{d\vec{\omega}}{dt}$ to przyspieszenie kątowe układu, a $\vec{r}'$ i $\vec{v}'$ oznaczają odpowiednio położenie i prędkość ciała w układzie nieinercjalnym. Mnożąc równanie przez masę ciała $m$ i korzystając z faktu, że w układzie inercjalnym $m\vec{a} = \vec{F}_{\text{rzecz}}$, otrzymujemy równanie ruchu w układzie nieinercjalnym:
+$$ m\vec{a}' = \vec{F}_{\text{rzecz}} + \vec{F}_{\text{bezwł}} $$
+gdzie całkowita siła bezwładności składa się z czterech członów:
+\begin{enumerate}
+    \item \textbf{Siła bezwładności ruchu postępowego:} $\vec{F}_{\text{post}} = -m\vec{a}_0$ (np. dociskanie pasażera do fotela podczas przyspieszania samochodu).
+    \item \textbf{Siła Coriolisa:} $\vec{F}_C = -2m(\vec{\omega} \times \vec{v}')$ — działa tylko na ciała poruszające się w układzie obracającym się ($\vec{v}' \neq 0$), jest zawsze prostopadła do prędkości $\vec{v}'$, więc nie wykonuje pracy (odpowiada m.in. za kierunek wirowania cyklonów i odchylenie płaszczyzny wahań wahadła Foucaulta).
+    \item \textbf{Siła odśrodkowa:} $\vec{F}_{\text{odśr}} = -m\vec{\omega} \times (\vec{\omega} \times \vec{r}')$ — skierowana prostopadle od osi obrotu na zewnątrz o wartości $F_{\text{odśr}} = m\omega^2 r_{\perp}$.
+    \item \textbf{Siła transwersalna (Eulera):} $\vec{F}_E = -m(\vec{\varepsilon} \times \vec{r}')$ — występuje tylko wtedy, gdy prędkość kątowa układu zmienia się w czasie ($\vec{\varepsilon} \neq 0$).
+\end{enumerate}
+
+% =====================================================================
+% PYTANIE 3
+% =====================================================================
+\zagadnienie{3}{Praca i energia. Energia kinetyczna i potencjalna. Siły zachowawcze. Zasada zachowania energii mechanicznej.}
+
+\textbf{Praca mechaniczna} $W$ wykonana przez siłę $\vec{F}$ podczas przemieszczenia punktu materialnego po krzywej $C$ z punktu $A$ do $B$ jest zdefiniowana jako całka krzywoliniowa skierowana drugiego rodzaju:
+$$ W_{AB} = \int_{A}^{B} \vec{F} \cdot d\vec{r} = \int_{A}^{B} F \cos\alpha \, ds $$
+Jednostką pracy w układzie SI jest dżul ($1\,\text{J} = 1\,\text{N}\cdot\text{m}$).
+
+\textbf{Energia kinetyczna i twierdzenie o pracy i energii:} Korzystając z II zasady dynamiki Newtona $\vec{F} = m\frac{d\vec{v}}{dt}$ oraz $d\vec{r} = \vec{v}\,dt$, obliczamy pracę siły wypadkowej:
+$$ W_{AB} = \int_{A}^{B} m\frac{d\vec{v}}{dt} \cdot \vec{v}\,dt = \int_{v_A}^{v_B} m v \, dv = \frac{1}{2}mv_B^2 - \frac{1}{2}mv_A^2 = E_{k,B} - E_{k,A} = \Delta E_k $$
+Wielkość $E_k = \frac{1}{2}mv^2$ nazywamy \textit{energią kinetyczną} ciała. Praca siły wypadkowej jest zawsze równa przyrostowi energii kinetycznej.
+
+\textbf{Siły zachowawcze i energia potencjalna:} Siłę $\vec{F}(\vec{r})$ nazywamy \textit{zachowawczą} (konserwatywną), jeżeli praca wykonana przez tę siłę przy przemieszczaniu ciała między dwoma punktami nie zależy od kształtu toru, a jedynie od położenia punktu początkowego i końcowego. Równoważne warunki zachowawczości siły to:
+\begin{enumerate}
+    \item Praca po dowolnej drodze zamkniętej jest równa zeru: $\oint \vec{F} \cdot d\vec{r} = 0$.
+    \item Rotacja pola siłowego znika tożsamościowo: $\nabla \times \vec{F} = 0$.
+    \item Istnieje skalarna funkcja położenia $E_p(\vec{r})$ (zwana \textit{energią potencjalną}), taka że siła jest ujemnym gradientem tej funkcji:
+    $$ \vec{F}(\vec{r}) = -\nabla E_p(\vec{r}) = -\left( \frac{\partial E_p}{\partial x}\hat{i} + \frac{\partial E_p}{\partial y}\hat{j} + \frac{\partial E_p}{\partial z}\hat{k} \right) $$
+\end{enumerate}
+Praca siły zachowawczej wyraża się zatem przez spadek energii potencjalnej: $W_{AB}^{\text{zach}} = E_p(A) - E_p(B) = -\Delta E_p$.
+
+\textbf{Zasada zachowania energii mechanicznej:} Całkowitą energię mechaniczną układu definiujemy jako sumę energii kinetycznej i potencjalnej: $E = E_k + E_p$. Jeżeli w układzie działają wyłącznie siły zachowawcze (brak sił dyssypatywnych, takich jak tarcie czy opór ośrodka), to przyrównując oba wzory na pracę otrzymujemy:
+$$ \Delta E_k = -\Delta E_p \implies \Delta(E_k + E_p) = 0 \implies E_k + E_p = \text{const} $$
+W przypadku obecności sił niezachowawczych zmiana całkowitej energii mechanicznej jest równa pracy tych sił: $\Delta E = W_{\text{niezach}}$. Z punktu widzenia twierdzenia Noether zasada zachowania energii jest konsekwencją jednorodności czasu.
+
+% =====================================================================
+% PYTANIE 4
+% =====================================================================
+\zagadnienie{4}{Dynamika bryły sztywnej. Zasada zachowania momentu pędu.}
+
+\textbf{Bryła sztywna} to wyidealizowany model ciała rozciągłego, w którym odległości między dowolnymi dwoma punktami pozostają stałe niezależnie od działających sił ($|\vec{r}_i - \vec{r}_j| = \text{const}$). Dowolny ruch bryły sztywnej można rozłożyć na ruch postępowy środka masy oraz ruch obrotowy wokół osi przechodzącej przez środek masy.
+
+\textbf{Moment pędu i moment siły:} Dla pojedynczego punktu materialnego o pędzie $\vec{p}$ znajdującego się w położeniu $\vec{r}$ względem wybranego bieguna $O$, \textit{moment pędu} $\vec{L}$ oraz \textit{moment siły} $\vec{M}$ definiujemy jako iloczyny wektorowe:
+$$ \vec{L} = \vec{r} \times \vec{p}, \qquad \vec{M} = \vec{r} \times \vec{F} $$
+Różniczkując moment pędu po czasie w układzie inercjalnym (gdzie $\frac{d\vec{r}}{dt} = \vec{v}$ jest równoległe do $\vec{p} = m\vec{v}$, więc $\vec{v} \times \vec{p} = 0$), otrzymujemy równanie ruchu obrotowego:
+$$ \frac{d\vec{L}}{dt} = \frac{d\vec{r}}{dt} \times \vec{p} + \vec{r} \times \frac{d\vec{p}}{dt} = \vec{r} \times \vec{F} = \vec{M} $$
+
+\textbf{Moment bezwładności i równania dynamiki bryły:} Dla bryły obracającej się wokół stałej osi $z$ z prędkością kątową $\omega$, składowa momentu pędu wzdłuż tej osi wynosi $L_z = I_z \omega$, gdzie $I_z$ jest \textit{momentem bezwładności} względem osi $z$:
+$$ I_z = \sum_i m_i r_{\perp,i}^2 \quad \text{(układ dyskretny)} \qquad \text{lub} \qquad I_z = \int_V \rho(\vec{r}) r_{\perp}^2 \, dV \quad \text{(bryła ciągła)} $$
+Do obliczania momentu bezwładności względem osi równoległej oddalonej od osi przechodzącej przez środek masy o $d$ służy \textbf{twierdzenie Steinera}: $I = I_{\text{ŚM}} + m d^2$. Podstawowe równanie dynamiki ruchu obrotowego bryły sztywnej wokół stałej osi ma postać:
+$$ M_z^{\text{zew}} = I_z \varepsilon = I_z \frac{d\omega}{dt} $$
+W ogólnym ruchu trójwymiarowym moment pędu wiąże się z wektorem prędkości kątowej poprzez symetryczny \textit{tensor momentu bezwładności} $\hat{I}$: $\vec{L} = \hat{I}\vec{\omega}$. Energia kinetyczna ruchu obrotowego wokół stałej osi wynosi $E_{k,\text{obr}} = \frac{1}{2}I_z\omega^2$.
+
+\textbf{Zasada zachowania momentu pędu:} Dla układu punktów materialnych lub bryły sztywnej szybkość zmiany całkowitego momentu pędu jest równa wypadkowemu momentowi sił zewnętrznych:
+$$ \frac{d\vec{L}}{dt} = \vec{M}_{\text{wyp}}^{\text{zew}} $$
+Jeżeli wypadkowy moment sił zewnętrznych działających na układ względem danego bieguna lub osi jest równy zeru ($\vec{M}_{\text{wyp}}^{\text{zew}} = 0$), to całkowity moment pędu układu pozostaje stały w czasie:
+$$ \vec{L} = \text{const} \implies I_1 \omega_1 = I_2 \omega_2 $$
+Zasada ta wynika z izotropowości przestrzeni (niezmienniczości praw fizyki względem obrotów). Klasycznym przykładem jest przyspieszenie obrotu łyżwiarza figurowego po przyciągnięciu ramion do tułowia (zmniejszenie $I$ powoduje wzrost $\omega$).
+
+% =====================================================================
+% PYTANIE 5
+% =====================================================================
+\zagadnienie{5}{Oscylator harmoniczny i oscylator z tłumieniem oraz ich drgania niewymuszone. Drgania wymuszone i rezonans.}
+
+\textbf{Oscylator harmoniczny prosty (nietłumiony):} Układ podlegający sile kierującej proporcjonalnej do wychylenia z położenia równowagi i przeciwnie skierowanej ($F = -kx$, prawo Hooke'a). Równanie ruchu ma postać:
+$$ m\ddot{x} + kx = 0 \implies \ddot{x} + \omega_0^2 x = 0, \qquad \text{gdzie } \omega_0 = \sqrt{\frac{k}{m}} $$
+Rozwiązaniem ogólnym jest ruch harmoniczny $x(t) = A \cos(\omega_0 t + \varphi_0)$, gdzie $A$ to amplituda, $\omega_0$ — częstość kołowa drgań własnych, a $\varphi_0$ — faza początkowa. Całkowita energia oscylatora jest stała i wynosi $E = \frac{1}{2}kA^2$.
+
+\textbf{Oscylator harmoniczny tłumiony (drgania niewymuszone):} Uwzględniając siłę oporu ośrodka proporcjonalną do prędkości ($F_t = -b\dot{x}$, gdzie $b > 0$), otrzymujemy równanie ruchu:
+$$ \ddot{x} + 2\beta \dot{x} + \omega_0^2 x = 0, \qquad \text{gdzie } \beta = \frac{b}{2m} \text{ (współczynnik tłumienia)} $$
+W zależności od relacji między $\beta$ a $\omega_0$ wyróżniamy trzy reżimy ruchu:
+\begin{enumerate}
+    \item \textbf{Tłumienie słabe ($\beta < \omega_0$):} układ wykonuje gasnące oscylacje opisane funkcją $x(t) = A_0 e^{-\beta t} \cos(\omega t + \varphi_0)$ z obniżoną częstością $\omega = \sqrt{\omega_0^2 - \beta^2}$. Czas relaksacji wynosi $\tau = 1/\beta$, a dobroć układu $Q = \frac{\omega_0}{2\beta}$.
+    \item \textbf{Tłumienie krytyczne ($\beta = \omega_0$):} układ powraca do położenia równowagi najszybciej jak to możliwe bez wykonywania oscylacji: $x(t) = (C_1 + C_2 t)e^{-\beta t}$.
+    \item \textbf{Tłumienie silne ($\beta > \omega_0$):} aperiodyczne, powolne pełzanie do równowagi: $x(t) = C_1 e^{-\gamma_1 t} + C_2 e^{-\gamma_2 t}$.
+\end{enumerate}
+
+\textbf{Drgania wymuszone i rezonans:} Gdy na oscylator tłumiony działa dodatkowo okresowa siła wymuszająca $F(t) = F_0 \cos(\Omega t)$, równanie ruchu przyjmuje postać niejednorodną:
+$$ \ddot{x} + 2\beta \dot{x} + \omega_0^2 x = \frac{F_0}{m} \cos(\Omega t) $$
+Po zaniku stanu przejściowego układ wykonuje stacjonarne drgania wymuszone o częstości siły wymuszającej $\Omega$: $x(t) = A(\Omega) \cos(\Omega t - \delta)$. Amplituda $A(\Omega)$ oraz przesunięcie fazowe $\delta$ wynoszą:
+$$ A(\Omega) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \Omega^2)^2 + 4\beta^2 \Omega^2}}, \qquad \tan\delta = \frac{2\beta \Omega}{\omega_0^2 - \Omega^2} $$
+\textbf{Rezonans amplitudowy} zachodzi wtedy, gdy amplituda $A(\Omega)$ osiąga maksimum. Różniczkując mianownik względem $\Omega$, wyznaczamy częstość rezonansową:
+$$ \Omega_{\text{rez}} = \sqrt{\omega_0^2 - 2\beta^2} \quad (\text{dla } \omega_0^2 > 2\beta^2) $$
+Dla słabego tłumienia ($\beta \ll \omega_0$) maksimum występuje przy $\Omega_{\text{rez}} \approx \omega_0$, a amplituda w rezonansie rośnie odwrotnie proporcjonalnie do tłumienia: $A_{\max} \approx \frac{F_0}{2m\beta\omega_0}$. Rezonans energetyczny (maksimum średniej mocy pochłanianej ze źródła) zachodzi dokładnie dla $\Omega = \omega_0$.
+
+% =====================================================================
+% PYTANIE 6
+% =====================================================================
+\zagadnienie{6}{Grawitacja: prawo grawitacji Newtona, prawa Keplera, grawitacyjna energia potencjalna.}
+
+\textbf{Prawo powszechnego ciążenia Newtona:} Dwa punkty materialne o masach $m_1$ i $m_2$ oddalone od siebie o $r$ przyciągają się wzajemnie siłą skierowaną wzdłuż prostej łączącej oba ciała, wprost proporcjonalną do iloczynu ich mas i odwrotnie proporcjonalną do kwadratu odległości między nimi:
+$$ \vec{F}_{12} = -G \frac{m_1 m_2}{r^2} \hat{r}_{12} $$
+gdzie $G \approx 6{,}674 \cdot 10^{-11}\,\frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}$ to stała grawitacji, a $\hat{r}_{12}$ jest wersorem skierowanym od masy $1$ do $2$. Zgodnie z twierdzeniem Newtona o sferze, jednorodna powłoka sferyczna (lub kula o sferycznie symetrycznym rozkładzie gęstości) oddziałuje na ciała zewnętrzne tak, jakby cała jej masa była skupiona w jej środku geometrycznym.
+
+\textbf{Prawa Keplera} opisują ruch planet w centralnym polu grawitacyjnym Słońca (o masie $M \gg m$):
+\begin{enumerate}
+    \item \textbf{I prawo Keplera (prawo orbit):} Każda planeta porusza się po elipsie, w której jednym z ognisk znajduje się Słońce.
+    \item \textbf{II prawo Keplera (prawo pól):} Promień wodzący poprowadzony od Słońca do planety zakreśla w równych odstępach czasu równe pola powierzchni ($\frac{dA}{dt} = \text{const}$). Prawo to jest bezpośrednią konsekwencją zasady zachowania momentu pędu w polu sił centralnych: $\frac{dA}{dt} = \frac{1}{2}r^2 \dot{\varphi} = \frac{L}{2m} = \text{const}$.
+    \item \textbf{III prawo Keplera (prawo okresów):} Stosunek kwadratu okresu obiegu planety wokół Słońca ($T^2$) do sześcianu wielkiej półosi jej orbity ($a^3$) jest stały dla wszystkich planet w Układzie Słonecznym:
+    $$ \frac{T^2}{a^3} = \frac{4\pi^2}{GM} = \text{const} $$
+\end{enumerate}
+
+\textbf{Grawitacyjna energia potencjalna:} Ponieważ siła grawitacji jest siłą centralną ($\vec{F}(r) = f(r)\hat{r}$), jest ona siłą zachowawczą ($\nabla \times \vec{F} = 0$). Wybierając poziom zerowy energii potencjalnej w nieskończoności ($E_p(\infty) = 0$), obliczamy pracę potrzebną do przeniesienia masy $m$ z odległości $r$ do nieskończoności:
+$$ E_p(r) = -\int_{\infty}^{r} \left(-G\frac{Mm}{r'^2}\right) dr' = -G\frac{Mm}{r} $$
+Znak minus oznacza, że układ związany grawitacyjnie ma ujemną energię potencjalną. Całkowita energia mechaniczna ciała na orbicie wynosi $E = \frac{1}{2}mv^2 - G\frac{Mm}{r}$. Dla orbity kołowej o promieniu $r$ mamy $E_k = \frac{GMm}{2r}$, więc $E = -\frac{GMm}{2r} < 0$. Z warunku $E = 0$ wyznaczamy \textbf{drugą prędkość kosmiczną} (prędkość ucieczki): $v_{\text{II}} = \sqrt{\frac{2GM}{R}}$.

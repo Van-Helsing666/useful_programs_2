@@ -1,0 +1,178 @@
+% =====================================================================
+% PYTANIE 14
+% =====================================================================
+\zagadnienie{14}{Potencjał elektryczny, natężenie pola elektrycznego. Strumień pola elektrycznego. Prawo Gaussa.}
+
+\textbf{Natężenie pola elektrycznego} $\vec{E}$ w danym punkcie przestrzeni definiujemy jako stosunek siły elektrostatycznej $\vec{F}$ działającej na dodatni ładunek próbny $q_0$ umieszczony w tym punkcie do wartości tego ładunku (w granicy $q_0 \to 0$, aby ładunek próbny nie zaburzał rozkładu ładunków źródłowych):
+$$ \vec{E}(\vec{r}) = \lim_{q_0 \to 0} \frac{\vec{F}}{q_0} $$
+Jednostką natężenia pola w układzie SI jest $\frac{\text{N}}{\text{C}} = \frac{\text{V}}{\text{m}}$. Dla ładunku punktowego $Q$ natężenie pola wynosi $\vec{E}(\vec{r}) = \frac{1}{4\pi\varepsilon_0} \frac{Q}{r^2} \hat{r}$.
+
+\textbf{Potencjał elektryczny} $V(\vec{r})$: Pole elektrostatyczne jest polem potencjalnym ($\nabla \times \vec{E} = 0$), co pozwala wprowadzić skalarną funkcję położenia — potencjał elektryczny — zdefiniowaną jako stosunek elektrostatycznej energii potencjalnej $E_p(\vec{r})$ ładunku próbnego $q_0$ do tego ładunku:
+$$ V(\vec{r}) = \frac{E_p(\vec{r})}{q_0} = -\int_{\infty}^{\vec{r}} \vec{E} \cdot d\vec{l} $$
+Związek odwrotny wyraża natężenie pola jako ujemny gradient potencjału: $\vec{E} = -\nabla V$. Różnica potencjałów między dwoma punktami $A$ i $B$ nazywa się \textit{napięciem elektrycznym} $U_{AB} = V_A - V_B = \int_A^B \vec{E} \cdot d\vec{l}$. Powierzchnie o stałym potencjale ($V = \text{const}$) nazywamy powierzchniami ekwipotencjalnymi; linie pola elektrycznego są do nich zawsze prostopadłe.
+
+\textbf{Strumień pola elektrycznego} $\Phi_E$ przez zorientowaną powierzchnię $S$ definiujemy jako całkę powierzchniową z iloczynu skalarnego wektora natężenia pola $\vec{E}$ i wektora elementu powierzchni $d\vec{S} = \hat{n}\,dS$:
+$$ \Phi_E = \iint_S \vec{E} \cdot d\vec{S} $$
+Strumień ten jest miarą liczby linii pola przenikających przez rozważaną powierzchnię.
+
+\textbf{Prawo Gaussa dla elektrostatyki:} Całkowity strumień natężenia pola elektrycznego przenikający przez dowolną zamkniętą powierzchnię Gaussa $S$ jest równy całkowitemu ładunkowi swobodnemu $Q_{\text{wew}}$ zamkniętemu wewnątrz tej powierzchni podzielonemu przez przenikalność elektryczną próżni $\varepsilon_0$:
+$$ \oiint_S \vec{E} \cdot d\vec{S} = \frac{Q_{\text{wew}}}{\varepsilon_0} = \frac{1}{\varepsilon_0} \iiint_V \rho(\vec{r})\,dV $$
+Korzystając z twierdzenia Gaussa-Ostrogradskiego o dywergencji, otrzymujemy postać różniczkową prawa Gaussa (pierwsze równanie Maxwella):
+$$ \nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0} $$
+Prawo Gaussa jest równoważne prawu Coulomba, ale pozwala na błyskawiczne wyznaczanie pól układów o wysokiej symetrii (sferycznej, cylindrycznej i płaskiej).
+
+% =====================================================================
+% PYTANIE 15
+% =====================================================================
+\zagadnienie{15}{Dielektryk w polu elektrycznym. Polaryzacja dielektryka. Zjawiska elektrostrykcji i piezoelektryczności. Ferroelektryki. Pojemność kondensatora z dielektrykiem.}
+
+\textbf{Dielektryk w polu elektrycznym:} Dielektryk to izolator elektryczny, w którym nie ma swobodnych nośników ładunku, lecz występują ładunki związane (elektrony w atomach i jony w sieci krystalicznej). Po umieszczeniu dielektryka w zewnętrznym polu elektrycznym $\vec{E}_0$ zachodzi zjawisko \textit{polaryzacji}:
+\begin{itemize}
+    \item W dielektrykach \textbf{niepolarnych} zewnętrzne pole przesuwa chmury elektronowe względem dodatnich jąder atomowych, indukując dipole elektryczne (\textit{polaryzacja elektronowa/jonowa}).
+    \item W dielektrykach \textbf{polarnych} (np. woda) cząsteczki posiadają trwały moment dipolowy $\vec{p}_0$, który w zewnętrznym polu ulega częściowemu uporządkowaniu wzdłuż linii pola (\textit{polaryzacja orientacyjna}).
+\end{itemize}
+W rezultacie na powierzchniach dielektryka pojawiają się nieskompensowane \textit{ładunki polaryzacyjne (związane)}, wytwarzające własne pole $\vec{E}_{\text{pol}}$ skierowane przeciwnie do $\vec{E}_0$. Wypadkowe pole wewnątrz jednorodnego, izotropowego dielektryka maleje $\varepsilon_r$-krotnie: $\vec{E} = \frac{\vec{E}_0}{\varepsilon_r}$, gdzie $\varepsilon_r \ge 1$ to względna przenikalność elektryczna ośrodka.
+
+\textbf{Wektor polaryzacji i indukcja elektryczna:} Wektor polaryzacji $\vec{P}$ definiujemy jako gęstość objętościową elektrycznego momentu dipolowego: $\vec{P} = \frac{d\vec{p}}{dV}$. Dla liniowych dielektryków izotropowych zachodzi $\vec{P} = \varepsilon_0 \chi_e \vec{E}$, gdzie $\chi_e = \varepsilon_r - 1$ to podatność elektryczna. Wprowadzając wektor \textit{indukcji elektrycznej} $\vec{D} = \varepsilon_0 \vec{E} + \vec{P} = \varepsilon_0 \varepsilon_r \vec{E}$, prawo Gaussa w ośrodku przyjmuje postać $\oiint_S \vec{D} \cdot d\vec{S} = Q_{\text{swob}}$.
+
+\textbf{Szczególne zjawiska w dielektrykach:}
+\begin{enumerate}
+    \item \textbf{Elektrostrykcja:} Zjawisko polegające na odkształceniu mechanicznym dowolnego dielektryka pod wpływem przyłożonego pola elektrycznego. Odkształcenie jest proporcjonalne do kwadratu natężenia pola ($\Delta l / l \propto E^2$), więc nie zależy od zwrotu pola (efekt nieodwracalny — ściskanie dielektryka nie generuje napięcia).
+    \item \textbf{Piezoelektryczność:} Występuje w kryształach nieposiadających środka symetrii (np. kwarc, tytanian baru). \textit{Prosty efekt piezoelektryczny} polega na pojawieniu się ładunków polaryzacyjnych na ściankach kryształu pod wpływem naprężenia mechanicznego ($\vec{P} \propto \sigma$). \textit{Odwrotny efekt piezoelektryczny} to liniowe odkształcenie kryształu w polu elektrycznym ($\Delta l / l \propto E$).
+    \item \textbf{Ferroelektryki:} Kryształy (np. sól Seignette'a, $\text{BaTiO}_3$), które poniżej pewnej temperatury krytycznej (\textit{temperatury Curie} $T_C$) wykazują \textit{polaryzację spontaniczną} nawet przy braku zewnętrznego pola elektrycznego. Tworzą one domeny ferroelektryczne i wykazują zjawisko \textbf{histerezy dielektrycznej} (polaryzację szczątkową oraz pole koercji), a ich przenikalność $\varepsilon_r$ osiąga wartości rzędu $10^3$–$10^5$. Powyżej $T_C$ przechodzą w fazę paraelektryczną.
+\end{enumerate}
+
+\textbf{Pojemność kondensatora z dielektrykiem:} Pojemność elektryczna kondensatora definiowana jest jako $C = \frac{Q}{U}$. Całkowite wypełnienie przestrzeni między okładkami kondensatora (np. płaskiego o powierzchni $S$ i odległości $d$) jednorodnym dielektrykiem o przenikalności $\varepsilon_r$ obniża napięcie między okładkami $\varepsilon_r$-krotnie przy tym samym ładunku $Q$, co zwiększa pojemność $\varepsilon_r$-krotnie:
+$$ C = \varepsilon_r C_0 = \frac{\varepsilon_0 \varepsilon_r S}{d} $$
+Dodatkowo dielektryk zwiększa napięcie przebicia kondensatora (wytrzymałość dielektryczną).
+
+% =====================================================================
+% PYTANIE 16
+% =====================================================================
+\zagadnienie{16}{Klasyczny model przewodnictwa elektrycznego.}
+
+\textbf{Model Drudego-Lorentza:} Klasyczny model przewodnictwa elektrycznego w metalach (opracowany przez Paula Drudego w 1900 r.) traktuje elektrony walencyjne jako klasyczny gaz swobodnych cząstek o masie $m_e$, ładunku $-e$ i koncentracji $n$, poruszających się w sieci nieruchomych jonów dodatnich.
+
+\textbf{Założenia modelu:}
+\begin{enumerate}
+    \item Między zderzeniami elektrony poruszają się ruchem jednostajnie przyspieszonym wyłącznie pod wpływem zewnętrznego pola elektrycznego $\vec{E}$ (zaniedbuje się oddziaływania elektron-elektron).
+    \item Zderzenia elektronów z jonami sieci krystalicznej są chwilowe, całkowicie niesprężyste i zachowują się jak proces Poissona ze średnim czasem swobodnym (czasem relaksacji) $\tau$.
+    \item Po każdym zderzeniu elektron traci pamięć o swojej prędkości kierunkowej i uzyskuje prędkość termiczną o losowym kierunku, odpowiadającą lokalnej temperaturze sieci.
+\end{enumerate}
+
+\textbf{Wyprowadzenie prawa Ohma i przewodności właściwej:} W obecności stałego pola elektrycznego $\vec{E}$ na każdy elektron działa siła $\vec{F} = -e\vec{E}$, nadając mu przyspieszenie $\vec{a} = -\frac{e\vec{E}}{m_e}$. Ponieważ bezpośrednio po zderzeniu średnia prędkość kierunkowa wynosi zero, po średnim czasie $\tau$ elektron uzyskuje średnią \textit{prędkość unoszenia (dryfu)} $\vec{v}_d$:
+$$ \vec{v}_d = \vec{a}\tau = -\frac{e\tau}{m_e}\vec{E} $$
+Gęstość prądu elektrycznego $\vec{j}$ wynosi $\vec{j} = -n e \vec{v}_d$. Podstawiając wyrażenie na $\vec{v}_d$, otrzymujemy mikroskopową postać \textbf{prawa Ohma}:
+$$ \vec{j} = \left(\frac{n e^2 \tau}{m_e}\right) \vec{E} = \sigma \vec{E} $$
+gdzie $\sigma = \frac{n e^2 \tau}{m_e}$ jest \textit{przewodnością elektryczną właściwą}, a jej odwrotność $\rho = \frac{1}{\sigma} = \frac{m_e}{n e^2 \tau}$ to \textit{opór właściwy (rezystywność)}. Ruchliwość nośników definiuje się jako $\mu = \frac{v_d}{E} = \frac{e\tau}{m_e}$, skąd $\sigma = n e \mu$.
+
+\textbf{Sukcesy i ograniczenia modelu klasycznego:} Model Drudego poprawnie wyjaśnia liniowe prawo Ohma, wydzielanie ciepła Joule'a-Lenza oraz jakościowo **prawo Wiedemanna-Franza** (stałość stosunku przewodnictwa cieplnego do elektrycznego $\frac{\kappa}{\sigma T} = L = \text{const}$). Zawodzi jednak w opisie zależności temperaturowej oporu (przewiduje $\rho \propto \sqrt{T}$, podczas gdy eksperymentalnie dla metali w temperaturze pokojowej $\rho \propto T$) oraz znacznie zawyża wkład elektronów do ciepła właściwego metali — pełny opis daje dopiero kwantowy model Sommerfelda oparty na statystyce Fermiego-Diraca.
+
+% =====================================================================
+% PYTANIE 17
+% =====================================================================
+\zagadnienie{17}{Prawo Ohma. Siła elektromotoryczna. Reguły Kirchhoffa. Praca i moc prądu.}
+
+\textbf{Prawo Ohma:} Dla jednorodnego przewodnika liniowego o stałej temperaturze natężenie prądu elektrycznego $I$ płynącego przez przewodnik jest wprost proporcjonalne do napięcia $U$ przyłożonego do jego końców:
+$$ I = \frac{U}{R}, \qquad \text{gdzie } R = \rho \frac{l}{S} \text{ (opór elektryczny przewodnika)} $$
+Opór $R$ zależy od oporu właściwego materiału $\rho$, długości przewodnika $l$ oraz pola przekroju poprzecznego $S$ (jednostka: om, $1\,\Omega = 1\,\text{V}/\text{A}$). W postaci lokalnej prawo Ohma ma postać $\vec{j} = \sigma \vec{E}$.
+
+\textbf{Siła elektromotoryczna (SEM):} Ponieważ pole elektrostatyczne jest zachowawcze ($\oint \vec{E}_{\text{el}} \cdot d\vec{l} = 0$), utrzymanie stałego prądu w obwodzie zamkniętym wymaga istnienia źródła energii (np. ogniwa chemicznego, prądnicy), w którym działają siły nieelektrostatyczne (obce) $\vec{F}_{\text{obce}} = q \vec{E}_{\text{obce}}$ wykonujące pracę nad ładunkami. Siłę elektromotoryczną $\mathcal{E}$ źródła definiujemy jako pracę sił obcych przypadającą na jednostkowy ładunek dodatni przy przejściu przez źródło:
+$$ \mathcal{E} = \frac{W_{\text{obce}}}{q} = \int_{-}^{+} \vec{E}_{\text{obce}} \cdot d\vec{l} $$
+Dla zamkniętego obwodu ze źródłem o SEM $\mathcal{E}$ i oporze wewnętrznym $r_w$ połączonym z oporem zewnętrznym $R$ obowiązuje **prawo Ohma dla obwodu zamkniętego**: $I = \frac{\mathcal{E}}{R + r_w}$, a napięcie na zaciskach obciążonego źródła wynosi $U = \mathcal{E} - I r_w$.
+
+\textbf{Reguły (prawa) Kirchhoffa} służą do analizy rozgałęzionych obwodów elektrycznych:
+\begin{enumerate}
+    \item \textbf{I prawo Kirchhoffa (prądowe — dla węzłów):} Algebraiczna suma natężeń prądów wpływających do dowolnego węzła obwodu jest równa zeru (suma prądów wpływających równa się sumie prądów wypływających):
+    $$ \sum_{k=1}^n I_k = 0 $$
+    Prawo to jest bezpośrednią konsekwencją **zasady zachowania ładunku elektrycznego** w warunkach stacjonarnych (brak gromadzenia się ładunku w węźle).
+    \item \textbf{II prawo Kirchhoffa (napięciowe — dla oczek):} W dowolnym zamkniętym oczku obwodu algebraiczna suma sił elektromotorycznych jest równa sumie spadków napięć na wszystkich elementach oporowych w tym oczku:
+    $$ \sum_{i} \mathcal{E}_i = \sum_{j} I_j R_j $$
+    Prawo to wynika z **zachowawczego charakteru pola elektrostatycznego** (jednoznaczności potencjału elektrycznego w każdym punkcie obwodu).
+\end{enumerate}
+
+\textbf{Praca i moc prądu elektrycznego:} Podczas przepływu ładunku $dq = I\,dt$ przez odcinek obwodu o różnicy potencjałów $U$ pole elektryczne wykonuje pracę $dW = U\,dq = U I\,dt$. Chwilowa \textit{moc prądu elektrycznego} wynosi:
+$$ P = \frac{dW}{dt} = U I $$
+Dla odbiornika czysto oporowego ($U = IR$) cała praca prądu zamienia się w energię wewnętrzną przewodnika (ciepło), co opisuje **prawo Joule'a-Lenza**:
+$$ Q = W = I^2 R t = \frac{U^2}{R} t, \qquad P = I^2 R = \frac{U^2}{R} $$
+
+% =====================================================================
+% PYTANIE 18
+% =====================================================================
+\zagadnienie{18}{Prawo Ampere'a; oddziaływanie dwóch przewodników z prądem. Indukcja elektromagnetyczna; prawo Faradaya.}
+
+\textbf{Prawo Ampère'a (prawo przepływu):} Dla stałych w czasie prądów elektrycznych krążenie wektora indukcji magnetycznej $\vec{B}$ wzdłuż dowolnego zamkniętego konturu $C$ w próżni jest równe iloczynowi przenikalności magnetycznej próżni $\mu_0$ i całkowitego natężenia prądu $I_{\text{obejm}}$ przenikającego przez powierzchnię rozpiętą na tym konturze:
+$$ \oint_C \vec{B} \cdot d\vec{l} = \mu_0 I_{\text{obejm}} \qquad \text{(postać różniczkowa: } \nabla \times \vec{B} = \mu_0 \vec{j} \text{)} $$
+Z prawa tego dla nieskończonego prostoliniowego przewodnika z prądem $I$ w odległości $r$ otrzymujemy wartość indukcji: $B(r) = \frac{\mu_0 I}{2\pi r}$.
+
+\textbf{Oddziaływanie dwóch przewodników z prądem:} Rozważmy dwa długie, równoległe przewodniki oddalone od siebie o $d$, w których płyną prądy $I_1$ i $I_2$. Pierwszy przewodnik wytwarza w miejscu drugiego pole magnetyczne o indukcji $B_1 = \frac{\mu_0 I_1}{2\pi d}$. Zgodnie ze wzorem na siłę elektrodynamiczną $\vec{F} = I_2 (\vec{l} \times \vec{B}_1)$, na odcinek o długości $l$ drugiego przewodnika działa siła o wartości:
+$$ F = \frac{\mu_0 I_1 I_2}{2\pi d} l $$
+Gdy prądy płyną w tę samą stronę, przewodniki się **przyciągają**, a gdy w strony przeciwne — **odpychają** (historyczna podstawa definicji jednostki 1 ampera w układzie SI).
+
+\textbf{Indukcja elektromagnetyczna i prawo Faradaya:} Zjawisko polegające na powstawaniu siły elektromotorycznej indukcji $\mathcal{E}_{\text{ind}}$ w obwodzie w wyniku zmiany strumienia indukcji magnetycznej $\Phi_B = \iint_S \vec{B} \cdot d\vec{S}$ przechodzącego przez powierzchnię rozpiętą na tym obwodzie. Zgodnie z **prawem indukcji elektromagnetycznej Faradaya**:
+$$ \mathcal{E}_{\text{ind}} = -\frac{d\Phi_B}{dt} \qquad \text{(postać różniczkowa: } \nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t} \text{)} $$
+Zmiana strumienia $\Phi_B$ może wynikać ze zmiany wartości lub kierunku pola $\vec{B}(t)$, zmiany pola powierzchni obwodu $S(t)$ bądź zmiany kąta między wektorem $\vec{B}$ a normalną do powierzchni (np. obrót ramki w prądnicy). Znak minus w równaniu wyraża **regułę Lenza**: kierunek prądu indukcyjnego jest zawsze taki, że wytworzone przez niego własne pole magnetyczne przeciwdziała zmianie strumienia magnetycznego, która ten prąd wywołała (konsekwencja zasady zachowania energii).
+
+% =====================================================================
+% PYTANIE 19
+% =====================================================================
+\zagadnienie{19}{Materia w polu magnetycznym. Diamagnetyki, paramagnetyki, ferromagnetyki.}
+
+Własności magnetyczne materii wynikają z orbitalnego i spinowego momentu pędu elektronów (oraz w znacznie mniejszym stopniu momentów magnetycznych jąder atomowych), z którymi związane są mikroskopowe momenty magnetyczne $\vec{\mu}$. Po umieszczeniu ośrodka w zewnętrznym polu magnetycznym ulega on namagnesowaniu opisywanemu przez \textit{wektor magnetyzacji} $\vec{M} = \frac{d\vec{\mu}}{dV}$. Wprowadzamy wektor natężenia pola magnetycznego $\vec{H} = \frac{\vec{B}}{\mu_0} - \vec{M}$. Dla ośrodków liniowych zachodzi $\vec{M} = \chi_m \vec{H}$ oraz $\vec{B} = \mu_0 \mu_r \vec{H}$, gdzie $\chi_m$ to podatność magnetyczna, a $\mu_r = 1 + \chi_m$ to względna przenikalność magnetyczna.
+
+Ze względu na wartość i znak $\chi_m$ wyróżniamy trzy główne grupy magnetyków:
+
+\begin{enumerate}
+    \item \textbf{Diamagnetyki ($\chi_m < 0$, $|\chi_m| \sim 10^{-5}$, $\mu_r \lesssim 1$):} Substancje (np. bizmut, miedź, woda, gazy szlachetne), których atomy nie posiadają trwałego wypadkowego momentu magnetycznego. W zewnętrznym polu magnetycznym, na mocy prawa indukcji Faradaya (precesja Larmora), w atomach indukują się mikroskopowe momenty magnetyczne skierowane **przeciwnie** do zewnętrznego pola. Diamagnetyki słabo osłabiają pole magnetyczne i są wypychane z obszaru silniejszego pola. Diamagnetyzm jest zjawiskiem uniwersalnym występującym we wszystkich ciałach, a jego podatność nie zależy od temperatury.
+
+    \item \textbf{Paramagnetyki ($\chi_m > 0$, $\chi_m \sim 10^{-5}$–$10^{-3}$, $\mu_r \gtrsim 1$):} Substancje (np. tlen, glin, platyna, sód), których atomy posiadają nieskompensowane spiny i trwałe momenty magnetyczne $\vec{\mu}_0$. Przy braku pola momenty te są zorientowane chaotycznie na skutek ruchów termicznych ($\vec{M} = 0$). Zewnętrzne pole częściowo porządkuje dipole zgodnie z kierunkiem pola, wzmacniając je. Podatność paramagnetyków maleje odwrotnie proporcjonalnie do temperatury bezwzględnej zgodnie z **prawem Curie**:
+    $$ \chi_m = \frac{C}{T} $$
+
+    \item \textbf{Ferromagnetyki ($\chi_m \gg 0$, $\mu_r \sim 10^2$–$10^5$):} Ciała krystaliczne (np. żelazo, nikiel, kobalt, gadolin), w których silne kwantowe oddziaływania wymienne powodują spontaniczne, równoległe ustawienie spinów elektronowych nawet bez zewnętrznego pola. Ferromagnetyk dzieli się na makroskopowe obszary jednorodnego namagnesowania zwane \textit{domenami Weiss'a}. Pod wpływem zewnętrznego pola $\vec{H}$ domeny zorientowane zgodnie z polem rozrastają się kosztem pozostałych, prowadząc do stanu nasycenia magnetycznego. Ferromagnetyki wykazują silną nieliniowość oraz **histerezę magnetyczną** (namagnesowanie szczątkowe $B_r$ i pole koercji $H_c$). Powyżej temperatury krytycznej — **temperatury Curie** $T_C$ — energia ruchów termicznych niszczy porządek domenowy i ferromagnetyk przechodzi w paramagnetyk (prawo Curie-Weissa: $\chi_m = \frac{C}{T - T_C}$).
+\end{enumerate}
+
+% =====================================================================
+% PYTANIE 20
+% =====================================================================
+\zagadnienie{20}{Drgania własne i wymuszone w obwodach LC i RLC. Rezonans obwodu.}
+
+\textbf{Obwód LC (idealny obwód drgający):} Składa się z kondensatora o pojemności $C$ i cewki o indukcyjności $L$ połączonych szeregowo bez oporu omowego ($R = 0$). Z II prawa Kirchhoffa suma napięć na kondensatorze ($U_C = q/C$) i cewce ($U_L = L \frac{dI}{dt} = L \ddot{q}$) jest równa zeru:
+$$ L\ddot{q} + \frac{1}{C}q = 0 \implies \ddot{q} + \omega_0^2 q = 0, \qquad \text{gdzie } \omega_0 = \frac{1}{\sqrt{LC}} $$
+Rozwiązaniem jest harmoniczna oscylacja ładunku $q(t) = Q_0 \cos(\omega_0 t + \varphi_0)$ oraz natężenia prądu $I(t) = -\omega_0 Q_0 \sin(\omega_0 t + \varphi_0)$. W układzie zachodzi bezstratna przemiana energii pola elektrycznego kondensatora ($E_C = \frac{q^2}{2C}$) w energię pola magnetycznego cewki ($E_L = \frac{1}{2}LI^2$) z okresem opisanym **wzorem Thomsona**: $T_0 = 2\pi\sqrt{LC}$.
+
+\textbf{Drgania własne (gasnące) w obwodzie RLC:} Uwzględniając rzeczywisty opór omowy $R$ obwodu, równanie dla ładunku przyjmuje postać analogiczną do oscylatora mechanicznego tłumionego:
+$$ L\ddot{q} + R\dot{q} + \frac{1}{C}q = 0 \implies \ddot{q} + 2\beta \dot{q} + \omega_0^2 q = 0, \qquad \text{gdzie } \beta = \frac{R}{2L} $$
+Dla słabego tłumienia ($\beta < \omega_0$, czyli $R < 2\sqrt{L/C}$) w obwodzie płyną gasnące drgania o ładunku $q(t) = Q_0 e^{-\beta t} \cos(\omega t + \varphi_0)$ i częstości $\omega = \sqrt{\frac{1}{LC} - \frac{R^2}{4L^2}}$.
+
+\textbf{Drgania wymuszone w szeregowym obwodzie RLC i rezonans napięć:} Po podłączeniu obwodu RLC do źródła napięcia sinusoidalnego $U(t) = U_0 \cos(\Omega t)$ równanie przyjmuje postać $L\ddot{q} + R\dot{q} + \frac{1}{C}q = U_0 \cos(\Omega t)$. W stanie ustalonym płynie prąd przemienny $I(t) = I_0 \cos(\Omega t - \varphi)$, którego amplituda $I_0$ i przesunięcie fazowe $\varphi$ między napięciem a prądem wynoszą:
+$$ I_0(\Omega) = \frac{U_0}{Z(\Omega)} = \frac{U_0}{\sqrt{R^2 + \left(\Omega L - \frac{1}{\Omega C}\right)^2}}, \qquad \tan\varphi = \frac{X_L - X_C}{R} = \frac{\Omega L - \frac{1}{\Omega C}}{R} $$
+Wielkość $Z$ to \textit{zawada (impedancja)}, $X_L = \Omega L$ to \textit{reaktancja indukcyjna}, a $X_C = \frac{1}{\Omega C}$ to \textit{reaktancja pojemnościowa}.
+
+\textbf{Rezonans obwodu (rezonans napięć):} Zachodzi wtedy, gdy częstość źródła $\Omega$ zrówna się z częstością własną obwodu:
+$$ \Omega_{\text{rez}} = \omega_0 = \frac{1}{\sqrt{LC}} \iff X_L = X_C $$
+W stanie rezonansu reaktancje cewki i kondensatora wzajemnie się znoszą ($X_L - X_C = 0$), impedancja osiąga minimum równe rezystancji omowej ($Z_{\min} = R$), przesunięcie fazowe znika ($\varphi = 0$, czynnik mocy $\cos\varphi = 1$), a amplituda prądu osiąga maksimum $I_{0,\max} = \frac{U_0}{R}$. Napięcia na cewce i kondensatorze mają jednakową amplitudę równą $Q \cdot U_0$ (gdzie $Q = \frac{\omega_0 L}{R} = \frac{1}{R}\sqrt{\frac{L}{C}}$ to dobroć obwodu) i są przesunięte w fazie o $\pi$.
+
+% =====================================================================
+% PYTANIE 21
+% =====================================================================
+\zagadnienie{21}{Zasada superpozycji fal; fale stojące, dudnienia.}
+
+\textbf{Zasada superpozycji fal:} Jeżeli w ośrodku liniowym (czyli takim, którego własności sprężyste lub elektromagnetyczne nie zależą od amplitudy zaburzenia, a równania falowe są liniowe) rozchodzą się jednocześnie dwie lub więcej fal, to wypadkowe wychylenie (zaburzenie) w dowolnym punkcie przestrzeni i chwili czasu jest równe algebraicznej lub wektorowej sumie wychyleń wywołanych przez każdą z fal z osobna:
+$$ \Psi(\vec{r}, t) = \sum_{i=1}^{N} \Psi_i(\vec{r}, t) $$
+Po przejściu przez obszar nakładania się fale biegną dalej w niezmienionej postaci, jakby inne fale nie istniały.
+
+\textbf{Fala stojąca:} Powstaje w wyniku interferencji dwóch spójnych fal harmonicznych o jednakowej amplitudzie $A$, częstotliwości $\omega$ i długości fali $\lambda$, biegnących wzdłuż tej samej prostej w przeciwnych kierunkach (np. fali padającej i odbitej od przeszkody):
+$$ y_1(x, t) = A \cos(\omega t - kx), \qquad y_2(x, t) = A \cos(\omega t + kx) $$
+Korzystając ze wzoru trygonometrycznego na sumę kosinusów, otrzymujemy równanie fali stojącej:
+$$ y(x, t) = y_1 + y_2 = \left[ 2A \cos(kx) \right] \cos(\omega t) $$
+W fali stojącej nie następuje transport energii wzdłuż ośrodka, a wszystkie punkty między sąsiednimi węzłami drgają w tej samej fazie, lecz z amplitudą zależną od położenia $A(x) = 2A|\cos(kx)|$:
+\begin{itemize}
+    \item \textbf{Węzły fali stojącej} (punkty trwale spoczywające, $A(x) = 0$): występują dla $\cos(kx) = 0 \implies x_n = (2n + 1)\frac{\lambda}{4}$ ($n = 0, 1, 2, \dots$). Odległość między sąsiednimi węzłami wynosi $\frac{\lambda}{2}$.
+    \item \textbf{Strzałki fali stojącej} (punkty drgające z maksymalną amplitudą $2A$): występują dla $|\cos(kx)| = 1 \implies x_m = m\frac{\lambda}{2}$ ($m = 0, 1, 2, \dots$).
+\end{itemize}
+Dla struny o długości $L$ zamocowanej na obu końcach warunek brzegowy wymaga obecności węzłów na końcach ($L = n \frac{\lambda_n}{2}$), co prowadzi do kwantowania dozwolonych częstości drgań własnych (modów normalnych): $f_n = n \frac{v}{2L}$.
+
+\textbf{Dudnienia:} Zjawisko polegające na okresowych zmianach (pulsacjach) amplitudy drgań wypadkowych, powstające w wyniku nałożenia się w danym punkcie przestrzeni dwóch drgań (fal) o takiej samej lub zbliżonej amplitudzie $A$, ale nieznacznie różniących się częstościach $\omega_1$ i $\omega_2$ ($|\omega_1 - \omega_2| \ll \omega_1$). Sumując dwa drgania $y_1(t) = A\cos(\omega_1 t)$ i $y_2(t) = A\cos(\omega_2 t)$, otrzymujemy:
+$$ y(t) = \left[ 2A \cos\left(\frac{\omega_1 - \omega_2}{2}t\right) \right] \cos\left(\frac{\omega_1 + \omega_2}{2}t\right) $$
+Drganie wypadkowe można interpretować jako szybkie drganie o średniej częstości $\bar{\omega} = \frac{\omega_1 + \omega_2}{2}$, którego amplituda jest wolno modulowana w czasie przez czynnik $A_{\text{mod}}(t) = 2A\left|\cos\left(\frac{\omega_1 - \omega_2}{2}t\right)\right|$. Ponieważ moduł kosinusa osiąga maksimum dwukrotnie w ciągu swojego okresu, **częstotliwość dudnień** (częstość słyszalnych wzmocnień dźwięku) jest równa bezwzględnej różnicy częstotliwości fal składowych:
+$$ f_{\text{dud}} = |f_1 - f_2| $$

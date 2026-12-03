@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{report}
+
+% Kodowanie, język i czcionki
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% Marginesy i odstępy
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% Pakiety matematyczne i fizyczne
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{esint}
+\usepackage{physics}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Kolory i ramki dla definicji/praw
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20, 50, 100}
+
+% Formatowanie nagłówków pytań
+\newcommand{\zagadnienie}[2]{%
+    \section*{#1. #2}%
+    \addcontentsline{toc}{section}{#1. #2}%
+}
+
+\title{\textbf{Opracowanie zagadnień na egzamin dyplomowy}\\ \Large Fizyka I stopnia — Wydział Fizyki i Astronomii UWr}
+\author{Twoje Imię i Nazwisko}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% =====================================================================
+% CZĘŚĆ I: FIZYKA OGÓLNA
+% =====================================================================
+\chapter{Lista pytań z fizyki ogólnej}
+\input{fizyka_ogolna_cz1}
+\input{fizyka_ogolna_cz2}
+\input{fizyka_ogolna_cz3}
+\input{fizyka_ogolna_cz4}
+\input{fizyka_ogolna_cz5}
+
+% =====================================================================
+% CZĘŚĆ II: FIZYKA TEORETYCZNA
+% =====================================================================
+\chapter{Lista pytań z fizyki teoretycznej}
+\input{fizyka_teoretyczna_cz1}
+\input{fizyka_teoretyczna_cz2}
+
+% =====================================================================
+% CZĘŚĆ III: EKONOFIZYKA
+% =====================================================================
+\chapter{Lista pytań z ekonofizyki}
+\input{ekonofizyka}
+
+\end{document}
+
