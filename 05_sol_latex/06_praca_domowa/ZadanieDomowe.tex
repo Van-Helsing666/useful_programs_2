@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+
+% Kodowanie, język i czcionki
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% Marginesy
+\usepackage[margin=2.5cm]{geometry}
+
+% Pakiety matematyczne i środowiska twierdzeń
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+
+% Własne style środowisk dla czytelnej struktury
+\theoremstyle{definition}
+\newtheorem{zadanie}{Zadanie}
+
+\theoremstyle{remark}
+\newtheorem*{teoria}{Teoria i najważniejsze wzory}
+
+% Dane dokumentu
+\title{\textbf{Praca domowa — Analiza Matematyczna I}\\ \large Wybrane zagadnienia z logiki, indukcji i rachunku różniczkowego}
+\author{Jakub Pacuła \\ \small Kierunek: Fizyka}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 1
+% =====================================================================
+\begin{zadanie}
+Udowodnij za pomocą zasady indukcji matematycznej, że dla każdej liczby naturalnej $n \ge 1$ zachodzi równość:
+$$ \sum_{k=1}^{n} k^2 = 1^2 + 2^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6} $$
+\end{zadanie}
+
+\begin{teoria}
+\textbf{Zasada indukcji matematycznej:} Niech $T(n)$ będzie funkcją zdaniową określoną dla $n \in \mathbb{N}$. Jeżeli:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Baza indukcji:} zdanie $T(1)$ jest prawdziwe,
+    \item \textbf{Krok indukcyjny:} dla każdego $n \ge 1$ z prawdziwości $T(n)$ wynika prawdziwość $T(n+1)$,
+\end{enumerate}
+wówczas zdanie $T(n)$ jest prawdziwe dla każdej liczby naturalnej $n \ge 1$.
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+\textbf{Krok 1. Sprawdzenie bazy indukcji ($n = 1$):} \\
+Obliczamy lewą i prawą stronę równania dla $n = 1$:
+\begin{align*}
+    L &= 1^2 = 1 \\
+    P &= \frac{1 \cdot (1 + 1) \cdot (2 \cdot 1 + 1)}{6} = \frac{1 \cdot 2 \cdot 3}{6} = 1
+\end{align*}
+Zatem $L = P$, co potwierdza prawdziwość twierdzenia dla $n = 1$.
+
+\vspace{0.5em}
+\textbf{Krok 2. Założenie i teza indukcyjna:} \\
+Zakładamy, że dla pewnego ustalonego $n \ge 1$ zachodzi równość (założenie indukcyjne):
+$$ \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6} $$
+Chcemy wykazać, że wzór jest prawdziwy również dla $n + 1$ (teza indukcyjna):
+$$ \sum_{k=1}^{n+1} k^2 = \frac{(n+1)(n+2)(2n+3)}{6} $$
+
+\vspace{0.5em}
+\textbf{Krok 3. Dowód kroku indukcyjnego:} \\
+Rozpisujemy lewą stronę tezy, wyłączając ostatni wyraz sumy i korzystając z założenia indukcyjnego:
+\begin{align*}
+    \sum_{k=1}^{n+1} k^2 &= \left( \sum_{k=1}^{n} k^2 \right) + (n+1)^2 \\
+    &= \frac{n(n+1)(2n+1)}{6} + (n+1)^2 \\
+    &= \frac{(n+1) \left[ n(2n+1) + 6(n+1) \right]}{6} \\
+    &= \frac{(n+1)(2n^2 + 7n + 6)}{6}
+\end{align*}
+Rozkładamy trójmian kwadratowy $2n^2 + 7n + 6$ na czynniki liniowe (pierwiastki to $n_1 = -2$ oraz $n_2 = -\frac{3}{2}$):
+$$ 2n^2 + 7n + 6 = 2(n+2)\left(n + \frac{3}{2}\right) = (n+2)(2n+3) $$
+Podstawiając ten rozkład z powrotem do ułamka, otrzymujemy:
+$$ \sum_{k=1}^{n+1} k^2 = \frac{(n+1)(n+2)(2n+3)}{6} = P $$
+Na mocy zasady indukcji matematycznej wzór zachodzi dla wszystkich $n \ge 1$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 2
+% =====================================================================
+\begin{zadanie}
+Wykaż, że liczba $\sqrt{3}$ jest liczbą niewymierną ($\sqrt{3} \notin \mathbb{Q}$).
+\end{zadanie}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Definicja liczby wymiernej:} Liczbę $x$ nazywamy wymierną, jeżeli daje się zapisać w postaci ułamka nieskracalnego $x = \frac{p}{q}$, gdzie $p \in \mathbb{Z}$, $q \in \mathbb{N}_+$ oraz $\mathrm{NWD}(p, q) = 1$.
+    \item \textbf{Własność podzielności przez liczbę pierwszą:} Jeżeli liczba pierwsza $3$ dzieli kwadrat liczby całkowitej $a^2$ ($3 \mid a^2$), to dzieli również samą liczbę $a$ ($3 \mid a$).
+\end{itemize}
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+Przeprowadzimy dowód nie wprost. Załóżmy, że $\sqrt{3} \in \mathbb{Q}$.
+
+\textbf{Krok 1. Zapis w postaci ułamka nieskracalnego:} \\
+Zgodnie z definicją istnieją takie liczby $p \in \mathbb{Z}$ i $q \in \mathbb{N}_+$, że $\mathrm{NWD}(p, q) = 1$ oraz:
+$$ \sqrt{3} = \frac{p}{q} $$
+
+\textbf{Krok 2. Przekształcenie algebraiczne i analiza podzielności licznika:} \\
+Podnosimy obie strony równania do kwadratu i mnożymy przez $q^2$:
+$$ 3 = \frac{p^2}{q^2} \implies p^2 = 3q^2 $$
+Ponieważ prawa strona jest wielokrotnością liczby $3$, wynika stąd, że $3 \mid p^2$. Ponieważ $3$ jest liczbą pierwszą, mamy również $3 \mid p$. Zatem istnieje takie $k \in \mathbb{Z}$, że $p = 3k$.
+
+\textbf{Krok 3. Analiza podzielności mianownika i sprzeczność:} \\
+Podstawiamy $p = 3k$ do równania $p^2 = 3q^2$:
+\begin{align*}
+    (3k)^2 &= 3q^2 \\
+    9k^2 &= 3q^2 \quad \big| : 3 \\
+    q^2 &= 3k^2
+\end{align*}
+Analogicznie jak poprzednio, $3 \mid q^2$, skąd wynika, że $3 \mid q$. Oznacza to, że zarówno $p$, jak i $q$ dzielą się przez $3$, więc $\mathrm{NWD}(p, q) \ge 3$. Otrzymujemy sprzeczność z założeniem o nieskracalności ułamka ($\mathrm{NWD}(p, q) = 1$). Zatem $\sqrt{3} \notin \mathbb{Q}$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 3
+% =====================================================================
+\begin{zadanie}
+Wyznacz przedziały monotoniczności oraz ekstrema lokalne funkcji określonej wzorem:
+$$ f(x) = x e^{-x^2 / 2} \quad \text{dla } x \in \mathbb{R} $$
+\end{zadanie}
+
+\begin{teoria}
+Niech funkcja $f$ będzie różniczkowalna na przedziale otwartym $I \subset \mathbb{R}$:
+\begin{itemize}
+    \item \textbf{Pochodna iloczynu i funkcji złożonej:} $(u \cdot v)' = u'v + uv'$ oraz $\left(e^{g(x)}\right)' = e^{g(x)} \cdot g'(x)$.
+    \item \textbf{Kryterium monotoniczności:} Jeżeli $f'(x) > 0$ dla $x \in I$, to $f$ jest ściśle rosnąca na $I$. Jeżeli $f'(x) < 0$, to $f$ jest ściśle malejąca.
+    \item \textbf{Warunek konieczny i wystarczający ekstremum:} Jeżeli $f'(x_0) = 0$ oraz pochodna zmienia znak w punkcie $x_0$, to w punkcie tym istnieje ekstremum lokalne.
+\end{itemize}
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+\textbf{Krok 1. Wyznaczenie dziedziny i pochodnej funkcji:} \\
+Dziedziną funkcji jest cały zbiór liczb rzeczywistych: $D_f = \mathbb{R}$. Obliczamy pierwszą pochodną $f'(x)$:
+\begin{align*}
+    f'(x) &= (x)' \cdot e^{-x^2 / 2} + x \cdot \left(e^{-x^2 / 2}\right)' \\
+    &= 1 \cdot e^{-x^2 / 2} + x \cdot e^{-x^2 / 2} \cdot (-x) \\
+    &= e^{-x^2 / 2} (1 - x^2) \\
+    &= e^{-x^2 / 2} (1 - x)(1 + x)
+\end{align*}
+
+\textbf{Krok 2. Wyznaczenie punktów stacjonarnych i badanie znaku pochodnej:} \\
+Ponieważ $e^{-x^2 / 2} > 0$ dla każdego $x \in \mathbb{R}$, znak pochodnej zależy wyłącznie od czynnika $(1 - x^2)$:
+$$ f'(x) = 0 \iff 1 - x^2 = 0 \iff x_1 = -1 \lor x_2 = 1 $$
+Analizując parabolę $y = 1 - x^2$ (ramiona skierowane w dół):
+\begin{itemize}
+    \item $f'(x) > 0$ dla $x \in (-1, 1)$ — funkcja jest \textbf{ściśle rosnąca},
+    \item $f'(x) < 0$ dla $x \in (-\infty, -1) \cup (1, +\infty)$ — funkcja jest \textbf{ściśle malejąca}.
+\end{itemize}
+
+\textbf{Krok 3. Wyznaczenie ekstremów lokalnych:} \\
+W punkcie $x_1 = -1$ pochodna zmienia znak z ujemnego na dodatni, więc funkcja osiąga \textbf{minimum lokalne}:
+$$ f_{\min} = f(-1) = -1 \cdot e^{-1/2} = -\frac{1}{\sqrt{e}} $$
+W punkcie $x_2 = 1$ pochodna zmienia znak z dodatniego na ujemny, więc funkcja osiąga \textbf{maksimum lokalne}:
+$$ f_{\max} = f(1) = 1 \cdot e^{-1/2} = \frac{1}{\sqrt{e}} $$
+\end{proof}
+
+\end{document}
