@@ -1,9 +1,9 @@
-# Publikacja strony 5 — edukacja
+# Publikacja strony 5
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/edukacja/
-    
+https://van-helsing666.github.io/edukacja/
+
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/edukacja
+https://github.com/Van-Helsing666/edukacja/
