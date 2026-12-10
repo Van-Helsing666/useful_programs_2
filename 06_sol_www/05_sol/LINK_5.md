@@ -2,7 +2,7 @@
 
 ## Strona
 
-https://van-helsing666.github.io/edukacja/
+https://van-helsing666.github.io/edukacja
 
 ## Repozytorium
 
