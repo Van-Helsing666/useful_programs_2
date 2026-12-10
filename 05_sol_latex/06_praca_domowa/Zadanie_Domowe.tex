@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+
+% Kodowanie, język i czcionki
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% Marginesy
+\usepackage[margin=2.5cm]{geometry}
+
+% Pakiety matematyczne i środowiska twierdzeń
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Własne style środowisk dla czytelnej struktury
+\theoremstyle{definition}
+\newtheorem{zadanie}{Zadanie}
+
+\theoremstyle{remark}
+\newtheorem*{teoria}{Teoria i najważniejsze wzory}
+
+% Dane dokumentu
+\title{\textbf{Praca domowa — Analiza Matematyczna I}\\ \large Rozwiązania wybranych zadań z \textbf{Listy 3} (Ciągi liczbowe i ich granice)}
+\author{Jakub Pacuła \\ \small Kierunek: Fizyka i Astronomia, I rok}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Źródło listy zadań:} Analiza Matematyczna I (I rok Fizyki i Astronomii), \emph{Lista 3} (oprac. R. Olkiewicz) — wybrane zadania: \textbf{Zad. 1}, \textbf{Zad. 2 (a, d)} oraz \textbf{Zad. 7 (d)}.
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 1 (Lista 3, Zad. 1)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 1]
+Ciąg zadany indukcyjnie $a_1 = 1$, $a_2 = 1$, $a_{n+2} = a_n + a_{n+1}$ dla $n \in \mathbb{N}_+$, zwany jest ciągiem Fibonacciego. Wykaż, że
+$$ a_n = \frac{1}{\sqrt{5}}\left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right). $$
+\end{zadanie}
+
+\begin{teoria}
+\textbf{Zasada indukcji matematycznej (wersja dla dwóch poprzedników):} Niech $T(n)$ będzie funkcją zdaniową dla $n \in \mathbb{N}_+$. Jeżeli zdania $T(1)$ i $T(2)$ są prawdziwe oraz dla każdego $n \ge 1$ z prawdziwości $T(n)$ i $T(n+1)$ wynika prawdziwość $T(n+2)$, to $T(n)$ jest prawdziwe dla wszystkich $n \ge 1$. \\
+\textbf{Własność pierwiastków równania charakterystycznego:} Liczby $\varphi = \frac{1+\sqrt{5}}{2}$ oraz $\psi = \frac{1-\sqrt{5}}{2}$ są pierwiastkami równania $x^2 - x - 1 = 0$, więc spełniają tożsamości $\varphi^2 = \varphi + 1$ oraz $\psi^2 = \psi + 1$.
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+Oznaczmy $\varphi = \frac{1+\sqrt{5}}{2}$ oraz $\psi = \frac{1-\sqrt{5}}{2}$. Zauważmy, że $\varphi - \psi = \sqrt{5}$ oraz $\varphi + \psi = 1$.
+
+\textbf{Krok 1. Sprawdzenie bazy indukcji ($n = 1$ oraz $n = 2$):}
+\begin{align*}
+    n = 1: \quad & \frac{1}{\sqrt{5}}(\varphi^1 - \psi^1) = \frac{\sqrt{5}}{\sqrt{5}} = 1 = a_1, \\
+    n = 2: \quad & \frac{1}{\sqrt{5}}(\varphi^2 - \psi^2) = \frac{(\varphi - \psi)(\varphi + \psi)}{\sqrt{5}} = \frac{\sqrt{5} \cdot 1}{\sqrt{5}} = 1 = a_2.
+\end{align*}
+Zatem wzór Bineta jest prawdziwy dla $n = 1$ oraz $n = 2$.
+
+\vspace{0.5em}
+\textbf{Krok 2. Założenie i krok indukcyjny:} \\
+Załóżmy, że dla pewnego $n \ge 1$ wzór zachodzi zarówno dla $n$, jak i dla $n+1$. Korzystając z definicji rekurencyjnej ciągu oraz tożsamości $\varphi + 1 = \varphi^2$ i $\psi + 1 = \psi^2$, obliczamy $a_{n+2}$:
+\begin{align*}
+    a_{n+2} &= a_n + a_{n+1} \\
+    &= \frac{1}{\sqrt{5}}(\varphi^n - \psi^n) + \frac{1}{\sqrt{5}}(\varphi^{n+1} - \psi^{n+1}) \\
+    &= \frac{1}{\sqrt{5}}\left[ \varphi^n(1 + \varphi) - \psi^n(1 + \psi) \right] \\
+    &= \frac{1}{\sqrt{5}}\left( \varphi^n \cdot \varphi^2 - \psi^n \cdot \psi^2 \right) \\
+    &= \frac{1}{\sqrt{5}}\left( \varphi^{n+2} - \psi^{n+2} \right).
+\end{align*}
+Na mocy zasady indukcji matematycznej wzór zachodzi dla każdego $n \in \mathbb{N}_+$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 2 (Lista 3, Zad. 2a oraz 2d)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 2 (a, d)]
+Udowodnij z definicji granicy ciągu, że:
+\begin{enumerate}[label=\alph*)]
+    \item $\lim_{n \to \infty} \frac{n^2 - 1}{n^2 + 1} = 1$,
+    \item[(d)] $\lim_{n \to \infty} \left(\sqrt{n+1} - \sqrt{n}\right) = 0$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{teoria}
+\textbf{Definicja granicy ciągu:} Liczbę $g \in \mathbb{R}$ nazywamy granicą ciągu $(a_n)$, jeżeli:
+$$ \forall_{\varepsilon > 0} \; \exists_{N \in \mathbb{N}} \; \forall_{n > N} \quad |a_n - g| < \varepsilon. $$
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+\textbf{Podpunkt a):} Ustalmy dowolne $\varepsilon > 0$. Szacujemy odległość wyrazu $a_n$ od liczby $g = 1$:
+$$ |a_n - 1| = \left| \frac{n^2 - 1}{n^2 + 1} - 1 \right| = \left| \frac{-2}{n^2 + 1} \right| = \frac{2}{n^2 + 1} < \frac{2}{n^2}. $$
+Nierówność $\frac{2}{n^2} < \varepsilon$ jest spełniona dla $n^2 > \frac{2}{\varepsilon}$, czyli dla $n > \sqrt{\frac{2}{\varepsilon}}$. Zatem wystarczy przyjąć $N = \left\lfloor \sqrt{\frac{2}{\varepsilon}} \right\rfloor + 1$. Wówczas dla każdego $n > N$ zachodzi $|a_n - 1| < \varepsilon$, co dowodzi $\lim_{n \to \infty} \frac{n^2 - 1}{n^2 + 1} = 1$.
+
+\vspace{0.7em}
+\textbf{Podpunkt d):} Ustalmy dowolne $\varepsilon > 0$. Przekształcamy wyraz ciągu, mnożąc i dzieląc przez wyrażenie sprzężone:
+$$ |a_n - 0| = \sqrt{n+1} - \sqrt{n} = \frac{(\sqrt{n+1} - \sqrt{n})(\sqrt{n+1} + \sqrt{n})}{\sqrt{n+1} + \sqrt{n}} = \frac{1}{\sqrt{n+1} + \sqrt{n}} < \frac{1}{2\sqrt{n}} < \frac{1}{\sqrt{n}}. $$
+Aby zachodziło $\frac{1}{\sqrt{n}} < \varepsilon$, wystarczy, by $\sqrt{n} > \frac{1}{\varepsilon}$, czyli $n > \frac{1}{\varepsilon^2}$. Przyjmując $N = \left\lfloor \frac{1}{\varepsilon^2} \right\rfloor + 1$, dla każdego $n > N$ otrzymujemy $|a_n - 0| < \varepsilon$. Zatem $\lim_{n \to \infty} \left(\sqrt{n+1} - \sqrt{n}\right) = 0$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 3 (Lista 3, Zad. 7d)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 7 (d)]
+Oblicz granicę ciągu o wyrazie ogólnym:
+$$ a_n = \frac{1^2 + 2^2 + \dots + n^2}{n^3}. $$
+\end{zadanie}
+
+\begin{teoria}
+\textbf{Wzór na sumę kwadratów kolejnych liczb naturalnych:}
+$$ \sum_{k=1}^{n} k^2 = 1^2 + 2^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}. $$
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+Korzystając ze wzoru na sumę kwadratów pierwszych $n$ liczb naturalnych, przekształcamy wyraz ogólny ciągu $a_n$:
+\begin{align*}
+    a_n &= \frac{1^2 + 2^2 + \dots + n^2}{n^3} \\
+    &= \frac{n(n+1)(2n+1)}{6n^3} \\
+    &= \frac{2n^3 + 3n^2 + n}{6n^3} \\
+    &= \frac{1}{3} + \frac{1}{2n} + \frac{1}{6n^2}.
+\end{align*}
+Ponieważ $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \frac{1}{n^2} = 0$, na mocy twierdzenia o arytmetyce granic otrzymujemy:
+$$ \lim_{n \to \infty} a_n = \frac{1}{3} + 0 + 0 = \frac{1}{3}. $$
+\end{proof}
+
+\end{document}
