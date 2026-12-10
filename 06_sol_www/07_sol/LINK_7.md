@@ -1,9 +1,9 @@
-# Publikacja strony 7 — dane z API
+# Publikacja strony 7
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/api
+https://van-helsing666.github.io/pogoda
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/api
+https://github.com/Van-Helsing666/pogoda/
