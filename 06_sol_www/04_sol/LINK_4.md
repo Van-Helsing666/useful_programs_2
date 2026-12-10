@@ -1,9 +1,9 @@
-# Publikacja strony 4 — rzut ukośny
+# Publikacja strony 4
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/rzut/
+https://van-helsing666.github.io/rzut/
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/rzut
+https://github.com/Van-Helsing666/rzut/
