@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+
+% Kodowanie, język i czcionki
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% Marginesy
+\usepackage[margin=2.5cm]{geometry}
+
+% Pakiety matematyczne i środowiska twierdzeń
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Własne style środowisk dla czytelnej struktury
+\theoremstyle{definition}
+\newtheorem{zadanie}{Zadanie}
+
+\theoremstyle{remark}
+\newtheorem*{teoria}{Teoria i najważniejsze wzory}
+
+% Dane dokumentu
+\title{\textbf{Praca domowa — Analiza Matematyczna I}\\ \large Rozwiązania pełnej \textbf{Listy 3} (Ciągi liczbowe i ich granice)}
+\author{Jakub Pacuła \\ \small Kierunek: Fizyka i Astronomia, I rok}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Źródło listy zadań:} Analiza Matematyczna I (I rok Fizyki i Astronomii), \emph{Lista 3} (oprac. R. Olkiewicz) — kompletny zestaw zadań (\textbf{Zad. 1–8}).
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 1 (Lista 3, Zad. 1)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 1]
+Ciąg zadany indukcyjnie $a_1 = 1$, $a_2 = 1$, $a_{n+2} = a_n + a_{n+1}$ dla $n \in \mathbb{N}_+$, zwany jest ciągiem Fibonacciego. Wykaż, że
+$$ a_n = \frac{1}{\sqrt{5}}\left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right). $$
+\end{zadanie}
+
+\begin{teoria}
+\textbf{Zasada indukcji matematycznej (wersja dla dwóch poprzedników):} Niech $T(n)$ będzie funkcją zdaniową dla $n \in \mathbb{N}_+$. Jeżeli zdania $T(1)$ i $T(2)$ są prawdziwe oraz dla każdego $n \ge 1$ z prawdziwości $T(n)$ i $T(n+1)$ wynika prawdziwość $T(n+2)$, to $T(n)$ jest prawdziwe dla wszystkich $n \ge 1$. \\
+\textbf{Własność pierwiastków równania charakterystycznego:} Liczby $\varphi = \frac{1+\sqrt{5}}{2}$ oraz $\psi = \frac{1-\sqrt{5}}{2}$ są pierwiastkami równania $x^2 - x - 1 = 0$, więc spełniają tożsamości $\varphi^2 = \varphi + 1$ oraz $\psi^2 = \psi + 1$.
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+Oznaczmy $\varphi = \frac{1+\sqrt{5}}{2}$ oraz $\psi = \frac{1-\sqrt{5}}{2}$. Zauważmy, że $\varphi - \psi = \sqrt{5}$ oraz $\varphi + \psi = 1$.
+
+\textbf{Krok 1. Sprawdzenie bazy indukcji ($n = 1$ oraz $n = 2$):}
+\begin{align*}
+    n = 1: \quad & \frac{1}{\sqrt{5}}(\varphi^1 - \psi^1) = \frac{\sqrt{5}}{\sqrt{5}} = 1 = a_1, \\
+    n = 2: \quad & \frac{1}{\sqrt{5}}(\varphi^2 - \psi^2) = \frac{(\varphi - \psi)(\varphi + \psi)}{\sqrt{5}} = \frac{\sqrt{5} \cdot 1}{\sqrt{5}} = 1 = a_2.
+\end{align*}
+Zatem wzór Bineta jest prawdziwy dla $n = 1$ oraz $n = 2$.
+
+\vspace{0.5em}
+\textbf{Krok 2. Założenie i krok indukcyjny:} \\
+Załóżmy, że dla pewnego $n \ge 1$ wzór zachodzi zarówno dla $n$, jak i dla $n+1$. Korzystając z definicji rekurencyjnej ciągu oraz tożsamości $\varphi + 1 = \varphi^2$ i $\psi + 1 = \psi^2$, obliczamy $a_{n+2}$:
+\begin{align*}
+    a_{n+2} &= a_n + a_{n+1} \\
+    &= \frac{1}{\sqrt{5}}(\varphi^n - \psi^n) + \frac{1}{\sqrt{5}}(\varphi^{n+1} - \psi^{n+1}) \\
+    &= \frac{1}{\sqrt{5}}\left[ \varphi^n(1 + \varphi) - \psi^n(1 + \psi) \right] \\
+    &= \frac{1}{\sqrt{5}}\left( \varphi^n \cdot \varphi^2 - \psi^n \cdot \psi^2 \right) \\
+    &= \frac{1}{\sqrt{5}}\left( \varphi^{n+2} - \psi^{n+2} \right).
+\end{align*}
+Na mocy zasady indukcji matematycznej wzór zachodzi dla każdego $n \in \mathbb{N}_+$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 2 (Lista 3, Zad. 2 a–d)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 2]
+Udowodnij z definicji, że:
+\begin{enumerate}[label=\alph*)]
+    \item $\lim_{n \to \infty} \frac{n^2 - 1}{n^2 + 1} = 1$,
+    \item $\lim_{n \to \infty} \frac{1}{n^p} = 0$ dla $p > 0$,
+    \item $\lim_{n \to \infty} \frac{\sin(n!)}{\sqrt{n}} = 0$,
+    \item $\lim_{n \to \infty} \left(\sqrt{n+1} - \sqrt{n}\right) = 0$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{teoria}
+\textbf{Definicja granicy ciągu:} Liczbę $g \in \mathbb{R}$ nazywamy granicą ciągu $(a_n)$, jeżeli:
+$$ \forall_{\varepsilon > 0} \; \exists_{N \in \mathbb{N}} \; \forall_{n > N} \quad |a_n - g| < \varepsilon. $$
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+\textbf{Podpunkt a):} Ustalmy dowolne $\varepsilon > 0$. Szacujemy odległość wyrazu $a_n$ od liczby $g = 1$:
+$$ |a_n - 1| = \left| \frac{n^2 - 1}{n^2 + 1} - 1 \right| = \left| \frac{-2}{n^2 + 1} \right| = \frac{2}{n^2 + 1} < \frac{2}{n^2}. $$
+Nierówność $\frac{2}{n^2} < \varepsilon$ jest spełniona dla $n^2 > \frac{2}{\varepsilon}$, czyli dla $n > \sqrt{\frac{2}{\varepsilon}}$. Zatem wystarczy przyjąć $N = \left\lfloor \sqrt{\frac{2}{\varepsilon}} \right\rfloor + 1$. Wówczas dla każdego $n > N$ zachodzi $|a_n - 1| < \varepsilon$, co dowodzi $\lim_{n \to \infty} \frac{n^2 - 1}{n^2 + 1} = 1$.
+
+\vspace{0.7em}
+\textbf{Podpunkt b):} Ustalmy dowolne $\varepsilon > 0$. Ponieważ $n > 0$ i $p > 0$, mamy:
+$$ \left| \frac{1}{n^p} - 0 \right| = \frac{1}{n^p} < \varepsilon \iff n^p > \frac{1}{\varepsilon} \iff n > \varepsilon^{-1/p}. $$
+Przyjmując $N = \left\lfloor \varepsilon^{-1/p} \right\rfloor + 1$, dla każdego $n > N$ zachodzi $\left|\frac{1}{n^p} - 0\right| < \varepsilon$. Zatem $\lim_{n \to \infty} \frac{1}{n^p} = 0$ dla każdego $p > 0$.
+
+\vspace{0.7em}
+\textbf{Podpunkt c):} Ustalmy dowolne $\varepsilon > 0$. Korzystając z ograniczoności funkcji sinus ($|\sin x| \le 1$ dla każdego $x \in \mathbb{R}$), szacujemy:
+$$ \left| \frac{\sin(n!)}{\sqrt{n}} - 0 \right| = \frac{|\sin(n!)|}{\sqrt{n}} \le \frac{1}{\sqrt{n}}. $$
+Nierówność $\frac{1}{\sqrt{n}} < \varepsilon$ zachodzi dla $\sqrt{n} > \frac{1}{\varepsilon}$, czyli dla $n > \frac{1}{\varepsilon^2}$. Przyjmując $N = \left\lfloor \frac{1}{\varepsilon^2} \right\rfloor + 1$, dla każdego $n > N$ otrzymujemy $\left|\frac{\sin(n!)}{\sqrt{n}}\right| \le \frac{1}{\sqrt{n}} < \varepsilon$. Stąd $\lim_{n \to \infty} \frac{\sin(n!)}{\sqrt{n}} = 0$.
+
+\vspace{0.7em}
+\textbf{Podpunkt d):} Ustalmy dowolne $\varepsilon > 0$. Przekształcamy wyraz ciągu, mnożąc i dzieląc przez wyrażenie sprzężone:
+$$ |a_n - 0| = \sqrt{n+1} - \sqrt{n} = \frac{(\sqrt{n+1} - \sqrt{n})(\sqrt{n+1} + \sqrt{n})}{\sqrt{n+1} + \sqrt{n}} = \frac{1}{\sqrt{n+1} + \sqrt{n}} < \frac{1}{2\sqrt{n}} < \frac{1}{\sqrt{n}}. $$
+Aby zachodziło $\frac{1}{\sqrt{n}} < \varepsilon$, wystarczy, by $\sqrt{n} > \frac{1}{\varepsilon}$, czyli $n > \frac{1}{\varepsilon^2}$. Przyjmując $N = \left\lfloor \frac{1}{\varepsilon^2} \right\rfloor + 1$, dla każdego $n > N$ otrzymujemy $|a_n - 0| < \varepsilon$. Zatem $\lim_{n \to \infty} \left(\sqrt{n+1} - \sqrt{n}\right) = 0$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 3 (Lista 3, Zad. 3)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 3]
+Wykaż z definicji, że ciąg geometryczny $(q^n)$ jest zbieżny do zera, gdy $q \in (-1, 1)$, a dla $q > 1$ jest rozbieżny do nieskończoności.
+\end{zadanie}
+
+\begin{teoria}
+\textbf{Nierówność Bernoulliego:} Dla każdego $h > -1$ oraz $n \in \mathbb{N}_+$ zachodzi $(1 + h)^n \ge 1 + nh$. \\
+\textbf{Definicja rozbieżności do $+\infty$:} $\lim_{n \to \infty} a_n = +\infty \iff \forall_{M > 0} \; \exists_{N \in \mathbb{N}} \; \forall_{n > N} \;\; a_n > M$.
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+\textbf{Przypadek 1: $q > 1$.} \\
+Zapiszmy $q = 1 + h$, gdzie $h = q - 1 > 0$. Na mocy nierówności Bernoulliego dla każdego $n \in \mathbb{N}_+$ mamy:
+$$ q^n = (1 + h)^n \ge 1 + nh > nh. $$
+Ustalmy dowolne $M > 0$. Aby zachodziło $q^n > M$, wystarczy, by $nh > M$, czyli $n > \frac{M}{h}$. Przyjmując $N = \left\lfloor \frac{M}{h} \right\rfloor + 1$, dla każdego $n > N$ otrzymujemy $q^n > M$. Zatem $\lim_{n \to \infty} q^n = +\infty$.
+
+\vspace{0.7em}
+\textbf{Przypadek 2: $q \in (-1, 1)$.} \\
+Jeśli $q = 0$, to $q^n = 0$ dla każdego $n \ge 1$, więc dla dowolnego $\varepsilon > 0$ i $N = 1$ mamy $|q^n - 0| = 0 < \varepsilon$, czyli $\lim_{n \to \infty} 0^n = 0$.
+
+Załóżmy teraz, że $0 < |q| < 1$. Wówczas liczba $r = \frac{1}{|q|} > 1$, więc możemy zapisać $r = 1 + h$ dla $h = \frac{1}{|q|} - 1 > 0$. Z nierówności Bernoulliego otrzymujemy:
+$$ \frac{1}{|q|^n} = (1 + h)^n \ge 1 + nh > nh \implies |q^n - 0| = |q|^n < \frac{1}{nh}. $$
+Ustalmy dowolne $\varepsilon > 0$. Nierówność $\frac{1}{nh} < \varepsilon$ jest równoważna $n > \frac{1}{\varepsilon h}$. Przyjmując $N = \left\lfloor \frac{1}{\varepsilon h} \right\rfloor + 1$, dla każdego $n > N$ mamy $|q^n - 0| < \varepsilon$. Zatem $\lim_{n \to \infty} q^n = 0$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 4 (Lista 3, Zad. 4)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 4]
+Wykaż, że
+$$ \lim_{n \to \infty} a_n = 0 \iff \lim_{n \to \infty} |a_n| = 0. $$
+\end{zadanie}
+
+\begin{proof}[Rozwiązanie]
+Z definicji granicy ciągu mamy:
+$$ \lim_{n \to \infty} a_n = 0 \iff \forall_{\varepsilon > 0} \; \exists_{N \in \mathbb{N}} \; \forall_{n > N} \quad |a_n - 0| < \varepsilon, $$
+oraz
+$$ \lim_{n \to \infty} |a_n| = 0 \iff \forall_{\varepsilon > 0} \; \exists_{N \in \mathbb{N}} \; \forall_{n > N} \quad \big||a_n| - 0\big| < \varepsilon. $$
+Ponieważ dla każdej liczby rzeczywistej $a_n$ zachodzi tożsamość
+$$ |a_n - 0| = |a_n| = \big||a_n|\big| = \big||a_n| - 0\big|, $$
+warunki $|a_n - 0| < \varepsilon$ oraz $\big||a_n| - 0\big| < \varepsilon$ są tożsame dla każdego $n \in \mathbb{N}$ i każdego $\varepsilon > 0$. Stąd bezpośrednio wynika równoważność $\lim_{n \to \infty} a_n = 0 \iff \lim_{n \to \infty} |a_n| = 0$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 5 (Lista 3, Zad. 5)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 5]
+Wykaż, że jeżeli $a_n \to 0$ i ciąg $(b_n)$ jest ograniczony, to
+$$ \lim_{n \to \infty} (a_n b_n) = 0. $$
+\end{zadanie}
+
+\begin{proof}[Rozwiązanie]
+Ponieważ ciąg $(b_n)$ jest ograniczony, istnieje liczba dodatnia $M > 0$ taka, że dla każdego $n \in \mathbb{N}$ zachodzi $|b_n| \le M$.
+
+Ustalmy dowolne $\varepsilon > 0$. Ponieważ $\lim_{n \to \infty} a_n = 0$, dla liczby dodatniej $\varepsilon' = \frac{\varepsilon}{M} > 0$ istnieje takie $N \in \mathbb{N}$, że dla każdego $n > N$ zachodzi $|a_n| < \frac{\varepsilon}{M}$. Wówczas dla każdego $n > N$ otrzymujemy:
+$$ |a_n b_n - 0| = |a_n| \cdot |b_n| \le |a_n| \cdot M < \frac{\varepsilon}{M} \cdot M = \varepsilon. $$
+Z definicji granicy ciągu oznacza to, że $\lim_{n \to \infty} (a_n b_n) = 0$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 6 (Lista 3, Zad. 6)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 6]
+Wykaż, że ciąg o wyrazie ogólnym
+$$ a_n = (-1)^{1 + 2 + \dots + n} \frac{n}{n+1} $$
+jest rozbieżny.
+\end{zadanie}
+
+\begin{teoria}
+Jeśli ciąg $(a_n)$ jest zbieżny do granicy $g$, to każdy jego podciąg jest zbieżny do tej samej granicy $g$. Wobec tego znalezienie dwóch podciągów zbieżnych do różnych granic dowodzi rozbieżności ciągu.
+\end{teoria}
+
+\begin{proof}[Rozwiązanie]
+Ze wzoru na sumę ciągu arytmetycznego wykładnik wynosi $1 + 2 + \dots + n = \frac{n(n+1)}{2}$, więc
+$$ a_n = (-1)^{\frac{n(n+1)}{2}} \frac{n}{n+1}. $$
+Rozważmy dwa podciągi ciągu $(a_n)$:
+\begin{enumerate}[label=\arabic*)]
+    \item Dla $n = 4k$ ($k \in \mathbb{N}_+$) wykładnik wynosi $\frac{4k(4k+1)}{2} = 2k(4k+1)$, co jest liczbą parzystą. Zatem:
+    $$ a_{4k} = (+1) \cdot \frac{4k}{4k+1} = \frac{4k}{4k+1} \xrightarrow{k \to \infty} 1. $$
+    \item Dla $n = 4k + 1$ ($k \in \mathbb{N}_+$) wykładnik wynosi $\frac{(4k+1)(4k+2)}{2} = (4k+1)(2k+1)$, co jest iloczynem dwóch liczb nieparzystych, więc jest liczbą nieparzystą. Zatem:
+    $$ a_{4k+1} = (-1) \cdot \frac{4k+1}{4k+2} = -\frac{4k+1}{4k+2} \xrightarrow{k \to \infty} -1. $$
+\end{enumerate}
+Ponieważ wyznaczyliśmy dwa podciągi zbieżne do różnych granic ($1 \neq -1$), ciąg $(a_n)$ nie ma granicy, czyli jest rozbieżny.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 7 (Lista 3, Zad. 7 a–k)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 7]
+Oblicz granicę ciągu o wyrazie ogólnym:
+\begin{enumerate}[label=\alph*)]
+    \item $a_n = \frac{b_k n^k + b_{k-1} n^{k-1} + \dots + b_1 n + b_0}{c_k n^k + c_{k-1} n^{k-1} + \dots + c_1 n + c_0}, \quad c_k \neq 0$,
+    \item $a_n = \frac{(2n+1)! - (2n-1)!}{(2n)! \, n}$,
+    \item $a_n = \frac{(n+1)^3 - (n-1)^3}{(n+1)^2 + (n-1)^2}$,
+    \item $a_n = \frac{1^2 + 2^2 + \dots + n^2}{n^3}$,
+    \item $a_n = \frac{4^{n-2} + 2^{n+1} - 3}{2^{2n+1} - 2^n + 1}$,
+    \item $a_n = \sqrt{n}\left(\sqrt{n+1} - \sqrt{n}\right)$,
+    \item $a_n = \sqrt{n^2+n} - \sqrt{n^2-n}$,
+    \item $a_n = \frac{1}{\sqrt{n^2+1}} + \frac{1}{\sqrt{n^2+2}} + \dots + \frac{1}{\sqrt{n^2+n}}$,
+    \item $a_n = \left(1 - \frac{1}{n}\right)^n$,
+    \item $a_n = \left(1 - \frac{1}{n^2}\right)^n$,
+    \item $a_n = n^{1/n}$.
+\end{enumerate}
+\end{zadanie}
+
+\begin{proof}[Rozwiązanie]
+\textbf{Podpunkt a):} Dzielimy licznik i mianownik przez najwyższą potęgę $n^k$:
+$$ a_n = \frac{b_k + \frac{b_{k-1}}{n} + \dots + \frac{b_1}{n^{k-1}} + \frac{b_0}{n^k}}{c_k + \frac{c_{k-1}}{n} + \dots + \frac{c_1}{n^{k-1}} + \frac{c_0}{n^k}}. $$
+Ponieważ $\lim_{n \to \infty} \frac{1}{n^j} = 0$ dla każdego $j \ge 1$ oraz $c_k \neq 0$, z twierdzenia o arytmetyce granic otrzymujemy:
+$$ \lim_{n \to \infty} a_n = \frac{b_k + 0 + \dots + 0}{c_k + 0 + \dots + 0} = \frac{b_k}{c_k}. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt b):} Wyłączamy $(2n-1)!$ w liczniku i mianowniku (korzystając z $(2n+1)! = (2n-1)!\cdot 2n(2n+1)$ oraz $(2n)! = (2n-1)!\cdot 2n$):
+$$ a_n = \frac{(2n-1)!\left[2n(2n+1) - 1\right]}{(2n-1)!\cdot 2n \cdot n} = \frac{4n^2 + 2n - 1}{2n^2} = 2 + \frac{1}{n} - \frac{1}{2n^2} \xrightarrow{n \to \infty} 2. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt c):} Korzystamy ze wzorów skróconego mnożenia w liczniku i mianowniku:
+\begin{align*}
+    (n+1)^3 - (n-1)^3 &= (n^3 + 3n^2 + 3n + 1) - (n^3 - 3n^2 + 3n - 1) = 6n^2 + 2, \\
+    (n+1)^2 + (n-1)^2 &= (n^2 + 2n + 1) + (n^2 - 2n + 1) = 2n^2 + 2.
+\end{align*}
+Stąd:
+$$ a_n = \frac{6n^2 + 2}{2n^2 + 2} = \frac{6 + \frac{2}{n^2}}{2 + \frac{2}{n^2}} \xrightarrow{n \to \infty} \frac{6}{2} = 3. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt d):} Korzystając ze wzoru na sumę kwadratów $\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$, przekształcamy wyraz ogólny:
+$$ a_n = \frac{n(n+1)(2n+1)}{6n^3} = \frac{2n^3 + 3n^2 + n}{6n^3} = \frac{1}{3} + \frac{1}{2n} + \frac{1}{6n^2} \xrightarrow{n \to \infty} \frac{1}{3}. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt e):} Zapisujemy $4^{n-2} = \frac{1}{16}\cdot 4^n$ oraz $2^{2n+1} = 2\cdot 4^n$, a następnie dzielimy licznik i mianownik przez $4^n$:
+$$ a_n = \frac{\frac{1}{16}\cdot 4^n + 2\cdot 2^n - 3}{2\cdot 4^n - 2^n + 1} = \frac{\frac{1}{16} + \frac{2}{2^n} - \frac{3}{4^n}}{2 - \frac{1}{2^n} + \frac{1}{4^n}} \xrightarrow{n \to \infty} \frac{\frac{1}{16}}{2} = \frac{1}{32}. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt f):} Mnożymy i dzielimy przez wyrażenie sprzężone:
+$$ a_n = \sqrt{n}\cdot \frac{(\sqrt{n+1} - \sqrt{n})(\sqrt{n+1} + \sqrt{n})}{\sqrt{n+1} + \sqrt{n}} = \frac{\sqrt{n}}{\sqrt{n+1} + \sqrt{n}} = \frac{1}{\sqrt{1 + \frac{1}{n}} + 1} \xrightarrow{n \to \infty} \frac{1}{1 + 1} = \frac{1}{2}. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt g):} Mnożymy i dzielimy przez wyrażenie sprzężone:
+$$ a_n = \frac{(n^2 + n) - (n^2 - n)}{\sqrt{n^2 + n} + \sqrt{n^2 - n}} = \frac{2n}{n\left(\sqrt{1 + \frac{1}{n}} + \sqrt{1 - \frac{1}{n}}\right)} = \frac{2}{\sqrt{1 + \frac{1}{n}} + \sqrt{1 - \frac{1}{n}}} \xrightarrow{n \to \infty} \frac{2}{1 + 1} = 1. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt h):} W sumie występuje $n$ składników. Zastępując każdy z nich najmniejszym oraz największym składnikiem, otrzymujemy oszacowanie:
+$$ \frac{n}{\sqrt{n^2 + n}} \le \frac{1}{\sqrt{n^2+1}} + \frac{1}{\sqrt{n^2+2}} + \dots + \frac{1}{\sqrt{n^2+n}} \le \frac{n}{\sqrt{n^2 + 1}}. $$
+Obliczamy granice ciągów skrajnych:
+$$ \frac{n}{\sqrt{n^2 + n}} = \frac{1}{\sqrt{1 + \frac{1}{n}}} \xrightarrow{n \to \infty} 1, \qquad \frac{n}{\sqrt{n^2 + 1}} = \frac{1}{\sqrt{1 + \frac{1}{n^2}}} \xrightarrow{n \to \infty} 1. $$
+Na mocy twierdzenia o trzech ciągach $\lim_{n \to \infty} a_n = 1$.
+
+\vspace{0.7em}
+\textbf{Podpunkt i):} Korzystając z granicy $\lim_{k \to \infty} \left(1 + \frac{1}{k}\right)^k = e$, przekształcamy wyraz ciągu (dla $n \ge 2$):
+$$ a_n = \left(\frac{n-1}{n}\right)^n = \left(\frac{n}{n-1}\right)^{-n} = \frac{1}{\left(1 + \frac{1}{n-1}\right)^{n-1} \cdot \left(1 + \frac{1}{n-1}\right)} \xrightarrow{n \to \infty} \frac{1}{e \cdot 1} = \frac{1}{e} = e^{-1}. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt j):} Rozkładamy podstawę ze wzoru na różnicę kwadratów:
+$$ a_n = \left[\left(1 - \frac{1}{n}\right)\left(1 + \frac{1}{n}\right)\right]^n = \left(1 - \frac{1}{n}\right)^n \cdot \left(1 + \frac{1}{n}\right)^n. $$
+Z podpunktu i) wiemy, że $\left(1 - \frac{1}{n}\right)^n \to e^{-1}$, a ponadto $\left(1 + \frac{1}{n}\right)^n \to e$. Zatem:
+$$ \lim_{n \to \infty} a_n = e^{-1} \cdot e = 1. $$
+
+\vspace{0.7em}
+\textbf{Podpunkt k):} Dla $n \ge 2$ zachodzi $n^{1/n} > 1$, więc możemy zapisać $n^{1/n} = 1 + h_n$, gdzie $h_n > 0$. Podnosząc obie strony do potęgi $n$ i korzystając ze wzoru dwumianowego Newtona (zachowując jedynie wyraz dla $k = 2$), otrzymujemy:
+$$ n = (1 + h_n)^n = \sum_{k=0}^{n} \binom{n}{k} h_n^k \ge \binom{n}{2} h_n^2 = \frac{n(n-1)}{2} h_n^2. $$
+Stąd $h_n^2 \le \frac{2}{n-1}$, czyli
+$$ 0 < h_n \le \sqrt{\frac{2}{n-1}} \implies 1 < n^{1/n} \le 1 + \sqrt{\frac{2}{n-1}}. $$
+Ponieważ $\lim_{n \to \infty} \left(1 + \sqrt{\frac{2}{n-1}}\right) = 1$, na mocy twierdzenia o trzech ciągach $\lim_{n \to \infty} n^{1/n} = 1$.
+\end{proof}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% =====================================================================
+% ZADANIE 8 (Lista 3, Zad. 8)
+% =====================================================================
+\begin{zadanie}[Lista 3, Zad. 8]
+Niech $(a_n)$ będzie niemalejącym ciągiem o wyrazach dodatnich zbieżnym do liczby $g$. Wykaż, że
+$$ \lim_{n \to \infty} \sqrt[n]{a_1^n + \dots + a_n^n} = g. $$
+\end{zadanie}
+
+\begin{proof}[Rozwiązanie]
+Ponieważ ciąg $(a_n)$ jest niemalejący i ma wyrazy dodatnie, dla każdego $n \in \mathbb{N}_+$ i każdego $k \in \{1, 2, \dots, n\}$ zachodzi $0 < a_k \le a_n$, a więc również $0 < a_k^n \le a_n^n$.
+
+Możemy zatem oszacować sumę pod pierwiastkiem z dołu (opuszczając wszystkie składniki poza $a_n^n$) oraz z góry (zastępując każdy z $n$ składników przez $a_n^n$):
+$$ a_n^n \le a_1^n + a_2^n + \dots + a_n^n \le n \cdot a_n^n. $$
+Pierwiastkując stronami (funkcja $x \mapsto \sqrt[n]{x}$ jest rosnąca na $(0, \infty)$), otrzymujemy:
+$$ a_n \le \sqrt[n]{a_1^n + a_2^n + \dots + a_n^n} \le n^{1/n} \cdot a_n. $$
+Z założenia wiemy, że $\lim_{n \to \infty} a_n = g$, a z zadania 7k), że $\lim_{n \to \infty} n^{1/n} = 1$. Wobec tego prawa strona nierówności zbiega do $1 \cdot g = g$. Na mocy twierdzenia o trzech ciągach wnioskujemy, że:
+$$ \lim_{n \to \infty} \sqrt[n]{a_1^n + \dots + a_n^n} = g. $$
+\end{proof}
+
+\end{document}
